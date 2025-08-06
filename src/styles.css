@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body, div, span  { font-family: 'PublicSans-Regular', Arial, Helvetica, sans-serif; font-weight: normal;-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;}
+
+/* 300*/
+@font-face {
+  font-family: 'PublicSans-Light';
+  src: url(../src/assets/fonts/PublicSans-Light.ttf);
+}  
+
+/* 400*/
+@font-face {
+    font-family: 'PublicSans-Regular';
+    src: url(../src/assets/fonts/PublicSans-Regular.ttf);
+  }
+  /* 500*/
+  @font-face {
+    font-family: 'PublicSans-Medium';
+    src: url(../src/assets/fonts/PublicSans-Medium.ttf);
+  }
+
+  /* 600*/
+  @font-face {
+    font-family: 'PublicSans-SemiBold';
+    src: url(../src/assets/fonts/PublicSans-SemiBold.ttf);
+  } 
+  
+  /* 700*/
+  @font-face {
+    font-family: 'PublicSans-Bold';
+    src: url(../src/assets/fonts/PublicSans-Bold.ttf);
+  } 
+
+
+  @font-face {
+    font-family: 'Barlow-Bold';
+    src: url(../src/assets/fonts/Barlow-Bold.ttf);
+  }
+
+  @font-face {
+    font-family: 'Barlow-SemiBold';
+    src: url(../src/assets/fonts/Barlow-SemiBold.ttf);
+  }
+
+  @font-face {
+    font-family: 'Barlow-Regular';
+    src: url(../src/assets/fonts/Barlow-Regular.ttf);
+  }
+  @font-face {
+    font-family: 'Barlow-Medium';
+    src: url(../src/assets/fonts/Barlow-Medium.ttf);
+  }
+
+  @font-face {
+    font-family: 'Tahoma-Regular';
+    src: url(../src/assets/fonts/TAHOMA_0.TTF);
+  }
+  
+
+  body{
+    background-color: #F4F7FC !important;
+}
+
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+@import  "./css/base/global.css";
+@import  "./css/base/header.css";
+@import  "./css/base/material.css";
+@import  "./css/common.css";
+
+
+.mat-mdc-form-field {
+  border: none;
+}

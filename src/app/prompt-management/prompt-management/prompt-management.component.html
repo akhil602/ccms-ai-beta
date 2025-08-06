@@ -1,0 +1,395 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-end main-wrapper">
+    <div class="content-wrapper">
+      <!--Page header Starts here-->
+      <div class="page-header">
+        <div class="row">
+          <div class="col-sm-12 d-inline-flex justify-content-between">
+            <div class="d-flex">
+              <div class="d-flex">
+                <h1>Cases</h1>
+              </div>
+              <div class="custom-dropdown">
+                <div class="dropdown">
+                  <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    Agra
+                    <!-- {{dashBoardType[selectedServiceType]}} -->
+                  </button>
+                  <!-- <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li *ngFor="let dtype of getDashBoarTypeEnumIterator(); let i = index">
+                      <a class="cursor-pointer dropdown-item" (click)="updateBuildType(dtype)">
+                        {{dtype}}
+                      </a>
+                    </li>
+                  </ul> -->
+                </div>
+              </div>
+            </div>
+            <div class="d-flex">
+              <button class="btn btn-primary" type="button" (click)="toggleDrawer()">
+                Submit Case
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--Page body Starts here-->
+      <div class="page-body">
+        <div class="row">
+          <div class="col-sm-12">
+            <mat-tab-group class="custom-tabs" animationDuration="0ms" [selectedIndex]="selectedTabIndex"
+              (selectedTabChange)="tabClick($event.tab.textLabel)">
+              <mat-tab label="All">
+                <h2 class="card-header">All Cases ({{totalCount}})</h2>
+                <div class="row">
+                  <div class="col-sm-12 pr-0 data-table" *ngIf="selectedTabIndex === 0">
+                    <data-table [columnHeaders]="columnHeaders" [loading]="loading" [tableData]="promptData"
+                      [totalCount]="totalCount" [activeSort]="sortField" [pageSize]="pageSize"
+                      (matTableChange)="onPromptGridChange($event)" [matsortDirection]="sortDirection"></data-table>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="New Cases">
+                <h2 class="card-header">Flagged Case ({{totalCount}})</h2>
+                <div class="row">
+                  <div class="col-sm-12 pe-0 data-table" *ngIf="selectedTabIndex === 1">
+                    <data-table [columnHeaders]="columnHeaders" [tableData]="promptData" [loading]="loading"
+                      [totalCount]="totalCount" [pageSize]="pageSize" [activeSort]="sortField" [illustrationType]="2"
+                      [emptyStateTitle]="'No Flags Raised!'" [emtptyStateDescription]="'Seems like all is well'"
+                      (matTableChange)="onPromptGridChange($event)" [matsortDirection]="sortDirection">
+                    </data-table>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Cases Resolved">
+                <div class="used-prompt-header d-flex justify-content-between">
+                  <h2 class="card-header">Used Case ({{totalCount}})</h2>
+                  <div class="usage-count d-inline-flex justify-content-between align-items-center"><span
+                      class="d-inline-flex align-items-center font-medium usage-count-name">TOTAL USAGE</span><span
+                      class="usage-count-number">{{ totalPromptUsageCount }}</span></div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-12 pe-0 data-table" *ngIf="selectedTabIndex === 2">
+                    <data-table [columnHeaders]="columnHeaders" [tableData]="promptData" [loading]="loading"
+                      [totalCount]="totalCount" [pageSize]="pageSize" [activeSort]="sortField"
+                      [emptyStateTitle]="'No Prompts Used, Yet'" (matTableChange)="onPromptGridChange($event)"
+                      [matsortDirection]="sortDirection">
+                    </data-table>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Delayed Cases">
+                <h2 class="card-header">New Submission ({{totalCount}})</h2>
+                <div class="row">
+                  <div class="col-sm-12 pe-0 data-table" *ngIf="selectedTabIndex === 3">
+                    <data-table [columnHeaders]="columnHeaders" [tableData]="promptData" [loading]="loading"
+                      [totalCount]="totalCount" [pageSize]="pageSize" [activeSort]="sortField"
+                      [emptyStateTitle]="'No New Submissions, Yet'" (matTableChange)="onPromptGridChange($event)"
+                      [matsortDirection]="sortDirection">
+                    </data-table>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+        </div>
+      </div>
+      <!--Header starts here-->
+
+      <!--Tab starts here-->
+    </div>
+  </div>
+</div>
+
+<form [formGroup]="promptDetailForm">
+  <ng-container *ngIf="isNewSubmissionsActiveTab; else promptDetailsSideNav">
+    <side-nav-drawer [width]="41.7" [(toggle)]="toggled" class="sidenav-wrapper" *ngIf="currentSelectedPrompt">
+      <div class="side-nav-header">
+
+        <div class="row" *ngIf="isReadOnlyMode">
+          <div class="col-sm-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="mr-10 sidenav-header">{{currentSelectedPrompt?.name}}</h3>
+              <span (click)="closeSideNav()" title="close" class="cursor-pointer close-nav"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12 header-info" *ngIf="isReadOnlyMode">
+          <span class="col-grey">Submitted by <span class="font-semibold name-submit">{{
+              currentSelectedPrompt?.createdBy }}</span>
+            on {{currentSelectedPrompt?.createdOn | date:'dd/MM/yyyy'}}</span>
+        </div>
+
+        <div class="row" *ngIf="isRejectMode">
+          <div class="col-sm-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="mr-10 sidenav-header">Reject Case</h3>
+              <span (click)="closeSideNav()" title="close" class="cursor-pointer close-nav"></span>
+            </div>
+          </div>
+          <div class="col-sm-12 header-info">
+            <span class="col-grey">Please provide your reason for rejecting this Case</span>
+          </div>
+        </div><!--Row ends here-->
+
+        <!-- isRejectMode -->
+        <div class="row" *ngIf="!isReadOnlyMode && !isRejectMode">
+          <div class="col-sm-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="mr-10 sidenav-header">Modify and Accept Case</h3>
+              <span (click)="closeSideNav()" title="close" class="cursor-pointer close-nav"></span>
+            </div>
+          </div>
+          <div class="col-sm-12 header-info">
+            <span class="col-grey">
+              Revise and review your Case, then select "Accept" to confirm the changes.
+            </span>
+          </div>
+        </div><!--Row ends here-->
+      </div>
+
+      <div class="side-nav-body w-100" [ngClass]="(!isReadOnlyMode && !isRejectMode) ? 'modify-accept':''">
+        <!-- Read only Mode starts here-->
+        <ng-container *ngIf="isReadOnlyMode else rejectMode">
+          <div class="row">
+            <div class="col-sm-12 side-nav-list">
+              <div class="side-nav-list-header">
+                Case
+              </div>
+              <div class="side-nav-list-desc default-label">
+                <read-more-less [text]="currentSelectedPrompt?.content" [maxHeight]="144"
+                  class="w-100 multiple-line-readmore-less eight-line-ellipsis"></read-more-less>
+              </div>
+            </div><!--side-nav-body ends here-->
+            <div class="col-sm-12 side-nav-list">
+              <div class="side-nav-list-header">
+                Summary of this Case
+              </div>
+              <div class="side-nav-list-desc default-label">
+                <read-more-less [text]="currentSelectedPrompt?.description" [maxHeight]="54"
+                  class="w-100 multiple-line-readmore-less three-line-ellipsis"></read-more-less>
+              </div>
+            </div><!--side-nav-body ends here-->
+            <div class="col-sm-12 side-nav-list">
+              <div class="position-relative side-nav-list-header score-info">
+                Score
+                <img src="../../../assets/icons/icon-info.svg" alt="score-info" class="cursor-pointer mx-2"
+                  (click)="isTooltipActive = !isTooltipActive" />
+                <!--custom tooltip-->
+                <div class="custom-tootlip" *ngIf="isTooltipActive">
+                  <img src="../../../assets/icons/arrow-left.svg" alt="score-info" />
+                  <p class="fs-12">This score indicates the quality of the Case on the following -</p>
+                  <ul class="m-0">
+                    <li><span class="font-bold">Relevance:</span> The topic addresses a prevalent need found in many
+                      platforms. </li>
+                    <li><span class="font-bold">Specificity:</span> The template provides detailed criteria, from
+                      appearance to final outcome.</li>
+                    <li><span class="font-bold">Complexity:</span> Creating a user-oriented and aesthetically pleasing
+                      item requires a harmonious blend of design and technical prowess. </li>
+                    <li><span class="font-bold">Utility:</span> This item is popular and essential across a wide range
+                      of platforms, highlighting its universal importance. </li>
+                    <li><span class="font-bold">Clarity:</span> The instructions are well-structured and
+                      straightforward, facilitating ease of comprehension for developers.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="side-nav-list-desc default-label">
+                {{currentSelectedPrompt?.score}}
+              </div>
+            </div>
+            <div class="col-sm-12 side-nav-list">
+              <div class="side-nav-list-header m-0">
+                Tags
+              </div>
+              <div class="side-nav-list-desc default-label">
+                <p class="fs-12 m-0 col-grey">Tags help to optimise search for the cases</p>
+                <span *ngFor="let tag of currentSelectedPrompt?.promptTags" class="d-inline-flex tags-list">
+                  {{tag.name}}
+                </span>
+              </div>
+            </div><!--side-nav-body ends here-->
+            <div class="col-sm-6 side-nav-list">
+              <div class="side-nav-list-header">
+                Category
+              </div>
+              <div class="side-nav-list-desc default-label">
+                {{currentSelectedPrompt?.category.name}}
+              </div>
+            </div><!--side-nav-body ends here-->
+            <div class="col-sm-6 side-nav-list" *ngIf="selectedServiceType !== dashBoardType.Product">
+              <div class="side-nav-list-header">
+                Framework
+              </div>
+              <div class="side-nav-list-desc default-label">
+                {{currentSelectedPrompt?.framework.name}}
+              </div>
+            </div><!--side-nav-body ends here-->
+            <div class="col-sm-12 side-nav-list attachment-wrapper">
+              <div class="d-inline-flex align-items-center m-0 side-nav-list-header">
+                Attachments <i class="fs-12">{{currentSelectedPrompt?.attachments.length}}</i>
+              </div>
+              <div class="side-nav-list-desc default-label">
+                <p class="fs-12 m-0 col-grey">The following supporting document explains what the Case does</p>
+                <div *ngFor="let attachment of currentSelectedPrompt?.attachments" class="attachment-list">
+                  <a href="{{attachment.filePath}}" target="_blank" download="{{attachment.filePath}}">
+                    <img src="../../../assets/icons/download.svg" height="15" width="15" alt="download">
+                    <span class="default-label">{{attachment.fileName}}</span>
+                  </a>
+                </div>
+              </div>
+            </div><!--side-nav-body ends here-->
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="side-nav-footer">
+        <div class="footer-nav-btn">
+          <button *ngIf="isReadOnlyMode" class="btn btn-success-hollow mr-10" type="button"
+            (click)="modifyAndAcceptPrompt()">Modify and Accept</button>
+          <button *ngIf="isReadOnlyMode" class="btn btn-success mr-10" type="button"
+            (click)="acceptPrompt(currentSelectedPrompt.id);">Accept</button>
+          <button *ngIf="isRejectMode" class="btn btn-default mr-10" type="button"
+            (click)="closeRejectNav()">Cancel</button>
+          <button *ngIf="isReadOnlyMode" class="btn btn-cancel" type="button" (click)="showRejection()">Reject</button>
+          <button *ngIf="isRejectMode" class="btn btn-cancel" type="button"
+            (click)="rejectPrompt(currentSelectedPrompt.id)"
+            [disabled]="!promptDetailForm.get('rejectionReason')?.valid">Reject</button>
+
+          <ng-container *ngIf="!isReadOnlyMode && !isRejectMode">
+            <button class="btn btn-default mr-10" type="button" (click)="goBackToDetails()">Cancel</button>
+            <button class="btn btn-success mr-10" type="button" (click)="updatePrompt()"
+              [disabled]="checkFormValidityForModifyAcceptPrompt()">Accept</button>
+          </ng-container>
+        </div>
+      </div>
+    </side-nav-drawer>
+
+    <!--reject Mode section starts here-->
+    <ng-template #rejectMode>
+      <ng-container *ngIf="isRejectMode; else isEditMode">
+        <div class="row reject-wrapper">
+          <div class="col-sm-12 d-flex flex-column">
+            <label class="form-label">Reason to Reject<em class="col-danger">*</em></label>
+            <textarea rows="4" id="rejectionreason" formControlName="rejectionReason" textAreaAutoSize></textarea>
+          </div>
+        </div>
+      </ng-container>
+    </ng-template>
+
+    <!-- Edit Mode section starts here-->
+    <ng-template #isEditMode>
+      <div class="side-nav-body w-100">
+        <div class="row">
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header">
+              Case Title<sup class="col-danger">*</sup>
+            </div>
+            <input type="text" class="w-100" formControlName="name">
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header">
+              Case<sup class="col-danger">*</sup>
+            </div>
+            <textarea class="w-100" formControlName="content"
+              textAreaAutoSize>{{currentSelectedPrompt?.content}}</textarea>
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header">
+              Summary of this Case
+            </div>
+            <textarea class="w-100" formControlName="description"
+              textAreaAutoSize>{{currentSelectedPrompt?.description}}</textarea>
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="position-relative side-nav-list-header score-info">
+              Score<sup class="col-danger">*</sup>
+            </div>
+            <div class="side-nav-list-desc default-label">
+              <input type="number" formControlName="score" class="w-100">
+            </div>
+            <p class="m-0 error"
+              *ngIf="!promptDetailForm.controls['score'].valid && promptDetailForm.controls['score']?.touched">
+              Score range should be in between 0 to 100
+            </p>
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header m-0">
+              Tags<sup class="col-danger">*</sup>
+            </div>
+            <div class="side-nav-list-desc default-label">
+
+              <div class="position-relative add-tags">
+                <div class="position-relative search-tags">
+                  <input type="text" #currentTagsInput id="currentTagsInput" placeholder="Enter a Tag" class="w-100"
+                    (keyup)="onEnter($event)" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="../../../assets/icons/search-light.svg" alt="search" />
+                </div>
+
+                <ul class="dropdown-menu p-0 m-0 suggestion-list" aria-labelledby="currentTagsInput"
+                  *ngIf="suggestionList">
+                  <li *ngFor="let existingTags of tagList">
+                    <a class="dropdown-item" (click)="createTag(existingTags)">
+                      {{existingTags}}
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ps-0 dropdown-item cursor-pointer" (click)="createTag(currentTagValue)">
+                      <img src="../../../assets/icons/icon-add.svg" alt="create-tag" class="me-2" />Create a Tag
+                      "{{currentTagValue}}"
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <span *ngFor="let tag of promptDetailForm.controls['tags'].value; let i = index"
+                class="d-inline-flex tags-list">
+                {{tag}}
+                <img src="../../../assets/icons/cross.svg" height="8" width="8" alt="remove"
+                  class="cursor-pointer ms-2 me-1" (click)="removeTag(i)" />
+              </span>
+            </div>
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header">
+              Category<sup class="col-danger">*</sup>
+            </div>
+            <div class="side-nav-list-desc default-label">
+              <div class="dropdown-wrapper">
+                <filter-dropdown className="dropdown-transparent" placeholder="Select Category"
+                  [selectedItem]="selectedCategoryOption" [dropdownItems]="categoryDropdownItems"
+                  (onChange)="promptDetailForm.get('categoryId')?.setValue($event.value);"></filter-dropdown>
+              </div>
+            </div>
+          </div><!--side-nav-body ends here-->
+          <div class="col-sm-12 side-nav-list">
+            <div class="side-nav-list-header">
+              Framework<sup class="col-danger">*</sup>
+            </div>
+            <div class="dropdown-wrapper">
+              <filter-dropdown className="dropdown-transparent" placeholder="Select Framework"
+                [selectedItem]="selectedFrameworkOption" [dropdownItems]="frameworkDropdownItems"
+                (onChange)="promptDetailForm.get('frameworkId')?.setValue($event.value);"></filter-dropdown>
+            </div>
+          </div><!--side-nav-body ends here-->
+
+        </div>
+      </div>
+    </ng-template>
+
+  </ng-container>
+</form>
+
+<ng-template #promptDetailsSideNav>
+  <app-prompt-details [selectedTabIndex]="selectedTabIndex"></app-prompt-details>
+</ng-template>
+
+
+<app-drawer (drawerClosed)="closeDrawer()">
+  <ng-container *ngIf="activeDrawer === 'submit prompt'">
+    <new-prompt-submission [isPromptAutoApproveVisible]="isPromptAutoApproveVisible"
+      [selectedServiceType]="selectedServiceType" (reloadData)="reloadData()">
+    </new-prompt-submission>
+  </ng-container>
+</app-drawer>

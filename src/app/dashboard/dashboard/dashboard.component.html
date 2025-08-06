@@ -1,0 +1,43 @@
+<section>
+  <div class="container-fluid">
+    <div class="d-flex justify-content-end main-wrapper">
+      <div class="content-wrapper">
+        <div class="dashboard-wrapper">
+          <div class="row">
+            <div class="Pulse-title-section">
+              <div class="d-inline-block w-50">
+                <h2 class="title">Dashboard</h2>
+                <span class="dash-build custom-dropdown">
+                  <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                      data-bs-toggle="dropdown" aria-expanded="false">
+                      Agra
+                      <!-- {{dashBoardType[selectedDashBoardType-1]}} -->
+                    </button>
+                    <!-- <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                      <li *ngFor="let dtype of district; let i = index"><a class="dropdown-item"
+                          (click)="updateBuildType(dtype)"> {{dtype}}</a></li>
+                    </ul> -->
+                  </div>
+                </span>
+              </div>
+              <div class="d-inline-block w-50 text-end custome-calendar">
+                <mat-form-field>
+                  <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
+                  <mat-date-range-picker #picker></mat-date-range-picker>
+                  <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
+                    <input matStartDate formControlName="start">
+                    <input matEndDate formControlName="end">
+                  </mat-date-range-input>
+
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+          <app-engineering-view [dashBoardType]="selectedDashBoardType">
+          </app-engineering-view>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

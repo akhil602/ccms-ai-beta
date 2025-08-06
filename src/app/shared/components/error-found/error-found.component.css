@@ -1,0 +1,19 @@
+.error-found-wrapper {
+    width: 345px;
+}
+
+.error-found-wrapper .error-found-title{
+    font-size: 14px;
+    color: #FC1A66;
+    font-family: 'Barlow-SemiBold';    
+    margin: 0;
+    line-height: 140%;
+    padding-top: 10px;
+}
+
+.error-found-wrapper .error-found-desc{
+    font-size: 12px;    
+    color: #4d5358;
+    line-height: normal;
+    padding-top: 10px;
+}

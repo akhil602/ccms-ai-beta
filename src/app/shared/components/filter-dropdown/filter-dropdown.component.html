@@ -1,0 +1,12 @@
+<div class="custom-dropdown {{className}}" [ngClass]="disabled ? 'pe-none disabled':''">
+  <div class="dropdown">
+    <div class="btn dropdown-toggle" id="dropdownMenuButton" [ngClass]="menuOpened ? 'menu-opened':'menu-closed'"
+        data-bs-toggle="dropdown" aria-expanded="false" [innerHTML]="getSelectedContent()" (click)="menuOpened = !menuOpened">
+      </div>
+    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton"> 
+      <li *ngFor="let item of dropdownItems; let i = index" (click)="onItemSelect(item)" [ngClass]="item.isAction ? 'border-bottom':''">
+        <div [innerHTML]="item.label"></div>
+      </li>
+    </ul>
+  </div>
+</div>

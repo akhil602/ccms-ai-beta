@@ -1,0 +1,33 @@
+.no-record-wrapper {
+    width: 375px;    
+}
+
+.no-record-wrapper .title{
+    font-size: 14px;
+    color: #354355;
+    font-family: 'Barlow-Medium';    
+    margin: 0;
+    line-height: 140%;
+    padding-top: 10px;
+}
+.no-record-wrapper p {
+    font-size: 12px;
+    font-family: 'PublicSans-Regular';    
+    margin: 0;
+}
+
+.no-record-wrapper .norecord-label{
+    color: #533BEE;
+    font-size: 13px;
+    font-family: 'PublicSans-Regular';   
+    text-decoration-line: underline;
+    margin-top: 10px;
+}
+
+.no-record-desc{
+    font-size: 12px;
+    font-family: 'PublicSans-Regular';    
+    color: #4D5358;
+    line-height: normal;
+    padding-top: 10px;
+}

@@ -1,0 +1,27 @@
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #DDE6F2;
+    padding: 10px 0 10px 30px;
+    background-color: #FFFFFF;
+}
+.count {
+    display: inline-flex;
+    border: 1px solid #DDE6F2;
+    border-radius: 50%;
+    height: 25px;
+    width: 25px;
+    justify-content: center;
+    align-items: center;
+}
+.count.active {
+    border: 2px solid #533BEE;
+}
+.step span:nth-child(2) {
+    padding: 4px 15px 4px 4px;
+}
+.divider {
+    width: 30px; 
+    border: 1px solid #DDE6F2;
+}

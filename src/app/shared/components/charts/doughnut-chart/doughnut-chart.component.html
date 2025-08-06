@@ -1,0 +1,11 @@
+<div *ngIf="!isDataSetEmpty(); else noRecordFound" class="d-flex justify-content-center doughnut-wrapper">
+  <canvas baseChart
+      type="doughnut"
+      [data]="doughnutChartDatasets"
+      [options]="doughnutChartOptions"
+      [legend]="false"></canvas>
+ </div>
+
+ <ng-template #noRecordFound>
+   <no-record-found class="no-record-found" title="No Keywords Searched, Yet" nameProjectTeam=""></no-record-found>
+ </ng-template>

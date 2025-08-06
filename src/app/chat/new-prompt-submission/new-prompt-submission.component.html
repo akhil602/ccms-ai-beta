@@ -1,0 +1,136 @@
+<form [formGroup]="promptDetailForm">
+
+    <div class="sidenav-wrapper">
+        <div class="side-nav-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3 class="mr-10 sidenav-header">Submit Case</h3>
+                </div>
+                <div class="col-sm-12 header-info">
+                    <span class="secondary-label">Include the case details before clicking the submit button.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-nav-body w-100">
+            <div class="row">
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header">
+                        Case Title<sup class="col-danger">*</sup>
+                    </div>
+                    <input type="text" class="w-100" formControlName="name" placeholder="Enter Case Title">
+                </div><!--side-nav-body ends here-->
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header">
+                        Case<sup class="col-danger">*</sup>
+                    </div>
+                    <textarea class="w-100" formControlName="content" placeholder="Enter your case"
+                        textAreaAutoSize></textarea>
+                </div><!--side-nav-body ends here-->
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header">
+                        Summary of this Case
+                    </div>
+                    <textarea class="w-100" formControlName="description" placeholder="Define what your case does?"
+                        textAreaAutoSize></textarea>
+                </div><!--side-nav-body ends here-->
+
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header m-0">
+                        Tags<sup class="col-danger">*</sup>
+                    </div>
+                    <div class="side-nav-list-desc default-label">
+                        <div class="position-relative add-tags">
+                            <div class="position-relative search-tags">
+                                <input type="text" #currentTagsInput id="currentTagsInput" placeholder="Enter a Tag"
+                                    class="w-100" (keyup)="onEnter($event)" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                <img src="../../../assets/icons/search-light.svg" alt="search" />
+                            </div>
+
+                            <ul class="dropdown-menu p-0 m-0 suggestion-list" aria-labelledby="currentTagsInput"
+                                *ngIf="tagsDropdownList">
+                                <li *ngFor="let existingTags of tagList">
+                                    <a class="dropdown-item" (click)="createTag(existingTags)">
+                                        {{existingTags}}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="ps-0 dropdown-item cursor-pointer" (click)="createTag(currentTagValue)">
+                                        <img src="../../../assets/icons/icon-add.svg" alt="create-tag"
+                                            class="me-2" />Create a Tag "{{currentTagValue}}"
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <span *ngFor="let tag of promptDetailForm.controls['tags'].value; let i = index"
+                            class="d-inline-flex tags-list">
+                            {{tag}}
+                            <img src="../../../assets/icons/cross.svg" height="8" width="8" alt="remove"
+                                class="cursor-pointer ms-2 me-1" (click)="removeTag(i)" />
+                        </span>
+                    </div>
+                </div><!--Tag Section ends here-->
+
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header">
+                        Category<sup class="col-danger">*</sup>
+                    </div>
+                    <div class="side-nav-list-desc default-label">
+                        <div class="dropdown-wrapper">
+                            <filter-dropdown className="dropdown-transparent" placeholder="Select Category"
+                                [selectedItem]="selectedcategoryItem" [dropdownItems]="categoryDropdownItems"
+                                (onChange)="setDropDown('category', $event.value);">
+                            </filter-dropdown>
+                        </div>
+                    </div>
+                </div><!--side-nav-list ends here-->
+
+                <div class="col-sm-12 side-nav-list" *ngIf="serviceType.Product !== selectedServiceType">
+                    <div class="side-nav-list-header">
+                        Framework<sup class="col-danger">*</sup>
+                    </div>
+                    <div class="side-nav-list-desc default-label">
+                        <div class="dropdown-wrapper">
+                            <filter-dropdown className="dropdown-transparent" placeholder="Select Framework"
+                                [selectedItem]="selectedframeworkItem" [dropdownItems]="frameworksDropdownItems"
+                                (onChange)="setDropDown('framework', $event.value);">
+                            </filter-dropdown>
+                        </div>
+                    </div>
+                </div>
+                <!--side-nav-list ends here-->
+
+                <div class="col-sm-12 side-nav-list">
+                    <div class="side-nav-list-header">
+                        Domain<sup class="col-danger">*</sup>
+                    </div>
+                    <input type="text" class="w-100" placeholder="Enter Domain" formControlName="domain">
+                </div><!--side-nav-body ends here-->
+
+                <div class="col-sm-12 side-nav-list d-inline-flex justify-content-between"
+                    *ngIf="isPromptAutoApproveVisible">
+                    <div class="d-flex align-items-center side-nav-list-header">
+                        Approve Automaticaly
+                        <img src="../../../assets/icons/icon-info.svg" alt="score-info" height="16" width="16"
+                            class="cursor-pointer mx-2"
+                            matTooltip="Prompts will be approved right away unless you turn off the automatic approval."
+                            matTooltipPosition="above">
+                    </div>
+
+                    <mat-slide-toggle class="example-margin" [checked]="checked" [disabled]="disabled"
+                        (change)="onChange($event)" formControlName="isApproved">
+                    </mat-slide-toggle>
+                </div><!--side-nav-body ends here-->
+            </div>
+        </div>
+
+        <div class="side-nav-footer">
+            <div class="footer-nav-btn">
+                <button class="mr-10 btn btn-default" type="button" (click)="resetData()">Clear All</button>
+                <button class="mr-10 btn btn-primary" type="button" (click)="submitPrompt()">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>

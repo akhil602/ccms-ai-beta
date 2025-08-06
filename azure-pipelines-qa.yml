@@ -1,0 +1,48 @@
+trigger:
+- none
+
+pool:
+  name: Azure Pipelines
+  vmImage: 'windows-latest'
+steps:
+
+- task: NodeTool@0
+  displayName: 'Use Node 18.x'
+  inputs:
+    versionSpec: 18.x
+- script:
+    yarn install
+    yarn add @angular/core
+    yarn add @angular/compiler     
+    yarn add @angular/compiler-cli --dev
+    yarn add typescript --dev
+    yarn add @angular-devkit/build-angular --dev
+     
+    
+- task: Npm@1
+  displayName: 'Angular CLI'
+  inputs:
+    command: custom
+    verbose: false
+    customCommand: 'install -g @angular/cli' 
+
+- task: Npm@1
+  displayName: 'npm install'
+  inputs:
+    command: install
+    workingDir: frontend
+    verbose: false
+
+- task: Npm@1
+  displayName: Build
+  inputs:
+    command: custom
+    workingDir: frontend
+    verbose: false
+    customCommand: 'run build-qa'
+    
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: 'frontend\dist'
+    artifactName: 'drop' 
+    publishLocation: 'Container'

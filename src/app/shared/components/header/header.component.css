@@ -1,0 +1,54 @@
+.users-log-container a {
+    padding-right: 0;
+}
+
+.users-log-container a {
+    margin-top: 0;
+    cursor: pointer;
+}
+
+.users-log-container a .caret-down {
+    margin-left: 5px;
+    width: 10px;
+}
+
+.users-log .divider p {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-brand {
+    color: #fff;
+}
+
+.users-log .divider .name {
+    font-family: 'Barlow-SemiBold';
+    font-size: 14px;
+    color: #050059;
+}
+
+.users-log .divider {
+    margin-right: 10px;
+}
+
+.users-log .divider .down-aerrow-icon {
+    padding-left: 5px;
+}
+
+.bg-light {
+    background-color: #533BEE !important;
+    color: #fff;
+    padding: 16px 20px;
+}
+
+.users-log-container .search-icon,
+.users-log-container .notify-icon {
+    display: none;
+}
+
+.dropdown-menu {
+    left: unset;
+    right: 0;
+    top: 28px;
+    font-size: 14px;
+}

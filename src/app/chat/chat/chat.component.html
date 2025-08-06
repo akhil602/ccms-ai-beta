@@ -1,0 +1,162 @@
+<div class="container-fluid">
+    <div class="d-flex justify-content-end main-wrapper">
+        <div class="content-wrapper">
+            <div class="chat-container d-flex">
+                <div class="library-search-info" *ngIf="showSearchInfoBox && openHistory">
+                    <h3 class="fs-7 mb-2">Looking for an easier way to get your answers?</h3>
+                    <p class="fs-8 mb-0">Search in our prompt library or from your recent chats by entering keywords
+                        above.</p>
+                </div>
+                <div class="new-chat-history-container flex-shrink-0"
+                    [ngClass]="{'open-menu': openHistory, 'close-menu': !openHistory}">
+                    <div class="history-top-section">
+                        <div class="history-header d-flex justify-content-between align-items-center">
+                            <h1 class="m-0">CHAT</h1>
+                            <img src="\assets\icons\sidebar.svg" alt="Sidebar Button" (click)="onOpenHistory()"
+                                height="16" width="16" class="cursor-pointer">
+                        </div>
+                        <div class="new-chat-container d-flex" *ngIf="openHistory">
+                            <div class="new-chat d-flex justify-content-center" (click)="openNewChat();searchInput.focus();">
+                                <img src="\assets\icons\add.svg" height="18" width="18" alt="new-chat" class="mr-10"/>
+                                <span class="new-chat-text font-medium">New Chat</span>
+                            </div>
+                        </div>
+                        <form [formGroup]="chatInput" class="position-relative">
+                            <input #inputField formControlName="librarySearchInput" type="text"
+                                class="library-search-input" placeholder="Search for existing prompts"
+                                (keydown.enter)="handleLibrarySearch(inputField.value)"
+                                (click)="showSearchInfoBox=false" isSearching=true;>
+                            <img class="cursor-pointer library-search-icon" src="\assets\icons\search-light.svg" alt="Library Search"
+                                height="18" width="18" (click)="handleLibrarySearch(inputField.value)">
+                            <div class="library-search-checkboxes">
+                                <mat-checkbox class="example-margin" color="primary"
+                                    formControlName="searchLibraryCheckbox">Prompt
+                                    Library</mat-checkbox>
+                                <mat-checkbox class="example-margin" color="primary"
+                                    formControlName="recentChatCheckbox">Recent
+                                    Chats</mat-checkbox>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Recent Chats -->
+                    <div class="history-wrapper" *ngIf="!isSearching && !(librarySearchResponse$ | async)?.length">
+                        <div (click)="openChat($event)">
+                            <div *ngFor="let entry of chatService.chats" class="recent-chat-sugessions">
+                                <div class="date">{{entry.createdOn | dateDisplay }}</div>
+                                <div class="history-outer-div d-flex justify-content-between"
+                                [ngClass]="chatId === data.chatId ? 'active-chat':''"
+                                    *ngFor="let data of entry.chats">
+                                    <div class="history" [attr.data-chat-id]="data.chatId"
+                                        *ngIf="!data.isEdit">{{data.title}}
+                                    </div>
+                                    <div *ngIf="!data.isEdit">
+                                        <img class="history-icons" src="\assets\icons\edit-icon.svg" alt="Edit"
+                                            height="18" width="18" (click)="enableEdit($event, data.chatId, data.title)">
+                                        <img class="history-icons trash-icon" src="\assets\icons\trash.svg" alt="Delete"
+                                            height="18" width="18" (click)="deleteChat(data.chatId, data.title)">
+                                    </div>
+                                    <div class="history-title-edit-mode" *ngIf="data.isEdit">
+                                        <input type="text" [(ngModel)]="data.title"
+                                            (keydown.enter)="updatePromptTitle(data)">
+                                        <div class="edit-mode-options">
+                                            <button (click)="updatePromptTitle(data)">
+                                                <img src="\assets\icons\check.svg" alt="Done" height="18" width="18">
+                                            </button>
+                                            <button (click)="handleCloseEditMode($event, data)">
+                                                <img src="\assets\icons\cross.svg" alt="Exit" height="18" width="18">
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="!isLoading && (librarySearchResponse$ | async) as searchResponse">
+                        <div class="library-search-count d-flex justify-content-between align-items-center">
+                            <h3 class="fs-8"><span *ngIf="searchResponse.length === 0">No Results Found</span>
+                                <span *ngIf="searchResponse.length > 0">{{searchResponse.length}} RESULTS FOUND</span>
+                            </h3>
+                            <span class="fs-8 col-dark-grey" (click)="handleExitSearch()">Exit Search</span>
+                        </div>
+
+                        <div class="library-search-wrapper" *ngIf="searchResponse.length">
+                            <div class="search-suggestions">
+                                <div class="suggestions" *ngFor="let data of searchResponse" [attr.item-id]="data.id"
+                                    (click)="handleSearchItemClick(data)">
+                                    <div class="suggestion-item">
+                                        <div class="suggestion-item-highlight"
+                                            [ngStyle]="{'display': data?.content === selectedLibraryPrompt?.prompt ? 'inline-block': 'none'}">
+                                        </div>
+                                        <div class="prompt-suggestions-content d-flex flex-column">
+                                            <div class="suggestion-content font-semibold content-text col-dark-grey">
+                                                {{data?.name}}</div>
+                                            <p class="suggestion-description">{{data?.content}}</p>
+                                            <a class="fs-9" (click)="handleMoreButtonClick(data, $event)">View Details</a>
+                                            <div class="select-prompt">
+                                                <img src="\assets\icons\emids-logo.svg" alt="Library Result" height="16"
+                                                    width="12">
+                                                <div class="d-inline-flex gap-2 col-grey">
+                                                    <span class="fs-10">Library Prompt
+                                                    </span>
+                                                    |
+                                                    <span>Used <span class="fs-10 font-bold">{{data?.usageCount}}
+                                                            times</span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="isLoading">
+                        <mat-spinner style="margin: auto; margin-top: calc(100% - 150px);" diameter="50"></mat-spinner>
+                    </ng-container>
+                </div>
+                <!-- Chat Section -->
+                <div class="chat-section-outer-div flex-grow-1">
+                    <div #chatSection class="chat-section">
+                        <img *ngIf="!openHistory" src="\assets\icons\sidebar.svg" alt="Sidebar Button"
+                            (click)="onOpenHistory()" height="22" width="22" class="menu-close-button mt-3">
+                        <app-chat-message class="flex-grow-1" [expandChat]="openHistory"
+                            [generatingResponse]="generatingResponse"
+                            (copiedPromptMessage)="copyPromptMessage($event)"
+                            (editPromptMessage)="handleSendMessage($event)" (updateChatMessage)="updateChatMessage($event)"></app-chat-message>
+                        <div class="search-section-wrapper">
+                            <button *ngIf="messages.length" class="p-0 re-search-icon">
+                                <img src="\assets\icons\regenerate.svg" alt="Regenerate Response" height="35"
+                                    width="35">
+                            </button>
+                            <div class="search-input-div">
+                                <form [formGroup]="chatInput">
+                                  <textarea #searchInput class="search-input" placeholder="Type a Prompt"
+                                    formControlName="input" rows="1" [disabled]="generatingResponse"
+                                    [ngClass]="generatingResponse ? 'disabled' : ''"
+                                    (keydown.enter)="handleChatEnterKey($event, searchInput.value)"></textarea>
+                                </form>
+                                <img class="search-icon disabled" src="\assets\icons\send-disabled.svg" alt="Search Button"
+                                    height="22" width="22" *ngIf="!searchInput.value || generatingResponse">
+                                <img class="search-icon" src="\assets\icons\send-enabled.svg" alt="Search Button"
+                                    height="22" width="22" *ngIf="searchInput.value && !generatingResponse"
+                                    (click)="handleSendMessage(searchInput.value)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!--content-wrapper ends here-->
+    </div><!--main-wrapper ends here-->
+</div><!--container-fluid ends here-->
+
+<app-drawer (drawerClosed)="closeDrawer()">
+    <ng-container *ngIf="activeDrawer === 'view details'">
+        <app-prompt-details-drawer [details]="selectedLibrarySearchObj"></app-prompt-details-drawer>
+    </ng-container>
+    <div class="submit-prompt-wrapper" *ngIf="activeDrawer !== 'view details'">
+      <button type="button" class="btn btn-primary" (click)="toggleDrawer()">Submit Prompt</button>
+    </div>
+    <ng-container *ngIf="activeDrawer === 'submit prompt'">
+        <new-prompt-submission [selectedPromptsTextFromChat]="selectedPromptsTextFromChat" [selectedServiceType]="selectedServiceType"></new-prompt-submission>
+    </ng-container>
+</app-drawer>

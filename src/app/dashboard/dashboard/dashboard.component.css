@@ -1,0 +1,237 @@
+.Pulse-title-section .dropdown ul,
+.two-colum-box .dropdown ul {
+    border-radius: 0;
+    padding: 0;
+    width: 150px !important;
+    min-width: 150px !important;
+    font-size: 13px;
+    font-family: 'PublicSans-Regular';
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover {
+    color: #533BEE;
+    background-color: #F2F5FF;
+}
+
+.Pulse-title-section .dropdown ul li,
+.two-colum-box .dropdown ul li {
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.hover-icon {
+    padding-left: 15px;
+}
+
+.custom-col-md-1 {
+    display: inline-block;
+    width: 6%;
+}
+
+.custom-col-md-11 {
+    display: inline-block;
+    width: 94%;
+}
+
+.mdc-list-item.mdc-list-item--with-one-line {
+    height: 65px !important;
+}
+
+.dashboard-wrapper {
+    padding-left: 20px;
+    padding-right: 15px
+}
+
+.Pulse-title-section {
+    /* padding-top: 30px; */
+}
+
+.Pulse-title-section .title {
+    color: #050059;
+    font-family: 'Barlow-Bold';
+    font-size: 20px;
+    font-style: normal;
+    line-height: 140%;
+    text-transform: uppercase;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0;
+    margin-right: 10px;
+}
+
+.Pulse-title-section .dash-build {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.Pulse-title-section .dash-build .dropdown .dropdown-menu {
+    width: 91px !important;
+    min-width: 91px !important;
+    top: -1px !important;
+}
+
+.dashboard-report-section {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.report-column {
+    display: flex;
+    width: 200px;
+    height: 80px;
+    padding: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+.report-column p {
+    color: #666666;
+    font-family: 'PublicSans-Medium';
+    font-size: 13px;
+    font-style: normal;
+    line-height: 140%;
+    margin-bottom: 6px;
+}
+
+.report-column h2 {
+    color: #000;
+    font-family: 'Barlow-Bold';
+    font-size: 24px;
+    font-style: normal;
+    line-height: 140%;
+    margin: 0;
+}
+
+.two-colum-box {
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    height: 390px;
+}
+
+.dropdown-menu {
+    width: 160px !important;
+}
+
+.one-colum-box {
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 20px;
+    height: auto;
+    max-height: 100%;
+
+}
+
+.row-2-header {
+    display: flex;
+    align-items: center;
+}
+
+.row-2-header .title-wrapper {
+    padding-right: 10px;
+    font-size: 18px;
+    font-family: 'Barlow-SemiBold';
+    color: #050059;
+}
+
+.row-2-header .dropdown .btn {
+    border-radius: 2px;
+    border: 1px solid #D4DDE9;
+}
+
+.row-colum-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.row-colum-box ul li {
+    border-bottom: 1px solid #D4DDE9;
+    background: #fff;
+}
+
+.row-colum-box ul li .list-name {
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 50%;
+    padding-top: 10px;
+    font-family: 'PublicSans-Regular';
+    font-size: 13px;
+}
+
+.row-colum-box ul li .list-name img {
+    width: 36px;
+    height: 36px;
+    border-radius: 36px;
+    margin-right: 10px;
+}
+
+.row-colum-box {
+    padding-top: 20px;
+}
+
+.row-colum-box:first-child {
+    padding-top: 0px;
+}
+
+.row-colum-box ul li .val {
+    text-align: right;
+    display: inline-block;
+    width: 50%;
+    font-size: 15px;
+    font-family: 'Barlow-Regular';
+}
+
+.program-diagram-header {
+    padding-bottom: 10px;
+}
+
+.row-colum-box .table {
+    font-family: 'PublicSans-Regular';
+}
+
+.row-colum-box .table th {
+    font-size: 13px;
+}
+
+.row-colum-box .table td {
+    font-size: 13px;
+    color: #354355;
+}
+
+.table-striped>tbody>tr:nth-child(odd)>td,
+.table-striped>tbody>tr:nth-child(odd)>th {
+    background-color: #FAFBFF;
+    border-bottom: 1px solid #D4DDE9;
+    --bs-table-bg-type: none;
+}
+
+.program-diagram-body canvas {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.mdc-text-field--filled {
+    --mdc-filled-text-field-active-indicator-height: 0px !important;
+    border-radius: 0 !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background: none !important;
+    border: 1px solid #ccc;
+}
+
+.mat-mdc-icon-button {
+    --mat-mdc-button-persistent-ripple-color: none;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+.mat-date-range-input {
+    padding-top: 5px !important;
+}

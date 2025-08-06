@@ -1,0 +1,134 @@
+<div role="tabpanel" class="tab-pane active">
+  <div class="table-container">
+    <mat-paginator #paginator [hidden]="true" [length]="totalCount" [pageSizeOptions]="pageSizeOptions"
+      [pageSize]="pageSize" showFirstLastButtons>
+    </mat-paginator>
+    <mat-table #table mat-table matSort [dataSource]="dataSource" [matSortActive]="activeSort" class="mat-table-custom">
+      <ng-container matColumnDef="{{columnHeader.headerData.field}}"
+        *ngFor="let columnHeader of columnHeaders; let i = index">
+        <mat-header-cell *matHeaderCellDef [mat-sort-header]="columnHeader.headerData.field" mwlResizable
+          [style.justify-content]="columnHeader.alignment === undefined ? 'left' : columnHeader.alignment"
+          [enableGhostResize]="true" (resizeEnd)="onResizeEnd($event, columnHeader.headerData.field)"
+          [resizeEdges]="{bottom: false, right: true, top: false, left: true}"
+          [style.minWidth]="columnHeader.width === undefined ? '100px' : columnHeader.width+ 'px'"
+          [style.maxWidth]="columnHeader.width === undefined ? '100px' : columnHeader.width+'px'"
+          [ngClass]="columnHeader.sort !== undefined && columnHeader.sort === false ? 'disable-sort':''">
+          {{columnHeader.headerData.header}}
+        </mat-header-cell>
+        <mat-cell *matCellDef="let row;let i = index" (click)="onCellItemClick(row, columnHeader)"
+          [style.minWidth]="columnHeader.width === undefined ? '100px' : columnHeader.width+ 'px'"
+          [style.maxWidth]="columnHeader.width === undefined ? '100px' : columnHeader.width+'px'"
+          >
+
+          <div class="d-flex w-100"
+          [style.justify-content]="columnHeader.alignment === undefined ? 'start' : columnHeader.alignment">
+
+            <span *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Text"
+                  class="w-100">
+              <read-more-less [text]="getRowData(columnHeader,row)" [maxHeight]="18" class="w-100"></read-more-less>
+            </span>
+
+            <a *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Alink"
+              class="default-label">
+              {{getRowData(columnHeader,row)}}
+            </a>
+
+            <span *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Date">
+              {{ getLocaleDate(getRowData(columnHeader,row))}}
+            </span>
+
+            <span *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.DateTime">
+              {{ getLocaleDate(getRowData(columnHeader,row), true)}}
+            </span>
+
+            <p *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Html"
+              [innerHtml]="getRowData(columnHeader,row)">
+            </p>
+
+            <div *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Action" class="text-center d-flex">
+              <span *ngFor="let action of getAvailableActions(columnHeader, row)" (click)="onAction(action.type, row)" class="links-separator">
+                <span class="redirect-link" *ngIf="action.type !== projectManagementActionsEnum.RegenrateToken; else showRegenerateToken">
+                  {{action.header}}
+                </span>
+                <ng-template #showRegenerateToken>
+                  <span class="redirect-link" *ngIf="!row.showSpinner; else spinner">
+                    {{action.header}}
+                  </span>
+                  <ng-template #spinner>
+                    <span class="d-flex align-items-center" (click)="$event.stopPropagation()">
+                      <mat-spinner class="loader" style="width: 20px;height: 20px;margin-right: 5px;"></mat-spinner>
+                      Generating Token...
+                    </span>
+                  </ng-template>
+                </ng-template>
+              </span>
+            </div>
+
+            <p *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Number"
+              [innerHtml]="getRowData(columnHeader,row)" class="">
+            </p>
+
+            <input class="m-0 input-field" *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Input"
+                [ngClass]="setEmailValidationState(columnHeader, row) ? '' : 'error-state'"
+                [ngModel]="getRowData(columnHeader, row)"
+                (ngModelChange)="handleValueChange($event, row, columnHeader.headerData.field)" />
+
+              <!-- This dropdown is specific to Create Team Step 3 -->
+            <div class="dropdown-wrapper" style="width: 100%;" *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Dropdown">
+              <app-dropdown [items]="dropdownValues" [selection]="row.role" (onChange)="onSelection($event, i)"></app-dropdown>
+            </div>
+
+            <div class="d-flex justify-content-between w-100" *ngIf="columnHeader.headerData.fieldType === HeaderFieldType.Chip">
+              <div class="d-flex chip-wrapper" [class.expand-chips]="expandChips">
+                <ng-container *ngIf="!row[columnHeader.headerData.field]?.length">
+                  N/A
+                </ng-container>
+                <ng-container *ngIf="row[columnHeader.headerData.field]" #data>
+                  <span class="chip col-dark-grey" *ngFor="let item of row[columnHeader.headerData.field]" matTooltip="{{item}}" matTooltipPosition="above">
+                    {{item}}
+                  </span>
+                  <ng-container *ngIf="row[columnHeader.headerData.field].length > 3">
+                    <span class="chip col-dark-grey text-unset" (click)="expandChips = !expandChips">
+                      <span class="cursor-pointer" *ngIf="expandChips; else collaspe">collaspe</span>
+                      <ng-template #collaspe>
+                        <span class="cursor-pointer">+1</span>
+                      </ng-template>
+                    </span>
+                  </ng-container>
+                </ng-container>
+              </div>
+              <div class="d-flex">
+                <button class="icon trash-icon" matTooltip="Delete" matTooltipPosition="above" (click)="handleRowDelete(i)"></button>
+              </div>
+            </div>
+
+            <i *ngIf="columnHeader.copyField?.copy && row[columnHeader.copyField.field] !== null" (click)="onCopyClicked(row[columnHeader.copyField.field], row )"
+            class="px-2">
+            <ng-container *ngIf="!row.isCopied else copied">
+              <img src="./../../../../assets/icons/copy.svg" height="14" width="14" alt="copy" class="cursor-pointer">
+            </ng-container>
+            <ng-template #copied>
+              <img src="./../../../../assets/icons/copy-blue.svg" height="14" width="14" alt="copy" class="cursor-pointer">
+            </ng-template>
+            </i>
+          </div>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true" [ngClass]="!loading ? 'd-table-row':'d-flex'"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;" (mouseover)="row.hovered = true"
+        (mouseout)="row.hovered = false" [ngClass]="!loading ? 'd-table-row':'d-flex'"></mat-row>
+    </mat-table>
+  </div>
+  <div *ngIf="dataSource.data.length === 0" class="d-flex justify-content-center align-items-center no-data-section">
+
+    <mat-spinner class="loader" *ngIf="loading else noRecord"></mat-spinner>
+
+    <ng-template #noRecord>
+      <no-record-found class="no-record-found" title="{{emptyStateTitle}}"
+         discription="{{emtptyStateDescription}}" [illustrationTypeIcon]="illustrationType" nameProjectTeam=""></no-record-found>
+    </ng-template>
+  </div>
+</div>
+<mat-paginator [hidden]="!showPaginator" [pageSize]="paginator.pageSize" [pageIndex]="paginator.pageIndex"
+  [length]="paginator.length" [pageSizeOptions]="paginator.pageSizeOptions" (page)="handlePageBottom($event)">
+</mat-paginator>

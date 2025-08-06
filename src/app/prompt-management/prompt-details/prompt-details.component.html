@@ -1,0 +1,257 @@
+<div *ngIf="currentSelectedPrompt">
+  <side-nav-drawer [width]="41.7" [(toggle)]="toggled" class="sidenav-wrapper">
+    <div class="side-nav-header">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="d-flex justify-content-between">
+            <h3 class="mr-10 sidenav-header">
+              {{ currentSelectedPrompt?.name }}
+            </h3>
+            <div class="d-flex">
+              <span
+                (click)="closeSideNav()"
+                title="close"
+                class="cursor-pointer close-nav"
+              ></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12 header-info">
+          <span class="col-grey"
+            >Submitted by
+            <span class="font-semibold name-submit">{{
+              currentSelectedPrompt?.createdBy
+            }}</span>
+            on {{ currentSelectedPrompt?.createdOn | date: "dd/MM/yyyy" }}</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="side-nav-body w-100">
+      <!-- Tab section starts here -->
+      <mat-tab-group
+        class="custom-tabs"
+        animationDuration="0ms"
+        [selectedIndex]="promptSideNavIndex"
+        (selectedTabChange)="tabClick($event.tab.textLabel)"
+      >
+        <mat-tab label="Details" text="Details">
+          <div
+            class="col-sm-12 pe-0 data-table"
+            *ngIf="currentTab === availableTabs[0]"
+          >
+            <div class="row">
+              <div *ngIf="selectedTabIndex == 1">
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header">Reason</div>
+                  <div class="side-nav-list-desc default-label">
+                    <read-more-less
+                      [text]="promptData[0]?.reason"
+                      [maxHeight]="144"
+                      class="w-100 multiple-line-readmore-less eight-line-ellipsis"
+                    ></read-more-less>
+                  </div>
+                </div>
+                <div class="col-sm-6 side-nav-list d-inline-block">
+                  <div class="side-nav-list-header">Flagged By</div>
+                  <div
+                    class="side-nav-list-desc default-label"
+                    [innerHTML]="promptData[0]?.memberName"
+                  ></div>
+                </div>
+                <div class="col-sm-6 side-nav-list d-inline-block">
+                  <div class="side-nav-list-header">Flagged On</div>
+                  <div class="side-nav-list-desc default-label">
+                    {{ promptData[0]?.actionDate | date: "dd/MM/yyyy" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 side-nav-list">
+                <div class="side-nav-list-header">Prompt</div>
+                <div class="side-nav-list-desc default-label">
+                  <read-more-less
+                    [text]="currentSelectedPrompt?.content"
+                    [maxHeight]="144"
+                    class="w-100 multiple-line-readmore-less eight-line-ellipsis"
+                  ></read-more-less>
+                </div>
+              </div>
+              <div class="col-sm-12 side-nav-list">
+                <div class="side-nav-list-header">Summary of this Prompt</div>
+                <div class="side-nav-list-desc default-label">
+                  <read-more-less
+                    [text]="currentSelectedPrompt?.description"
+                    [maxHeight]="54"
+                    class="w-100 multiple-line-readmore-less three-line-ellipsis"
+                  ></read-more-less>
+                </div>
+              </div>
+              <div class="col-sm-12 side-nav-list">
+                <div class="position-relative side-nav-list-header score-info">
+                  Score
+                  <img
+                    src="../../../assets/icons/icon-info.svg"
+                    alt="score-info"
+                    class="cursor-pointer mx-2"
+                    (click)="isTooltipActive = !isTooltipActive"
+                  />
+                  <!--custom tooltip-->
+                  <div class="custom-tootlip" *ngIf="isTooltipActive">
+                    <img
+                      src="../../../assets/icons/arrow-left.svg"
+                      alt="score-info"
+                    />
+                    <p class="fs-12">
+                      This score indicates the quality of the prompt on the
+                      following -
+                    </p>
+                    <ul class="m-0">
+                      <li>
+                        <span class="font-bold">Relevance:</span> The topic
+                        addresses a prevalent need found in many platforms.
+                      </li>
+                      <li>
+                        <span class="font-bold">Specificity:</span> The template
+                        provides detailed criteria, from appearance to final
+                        outcome.
+                      </li>
+                      <li>
+                        <span class="font-bold">Complexity:</span> Creating a
+                        user-oriented and aesthetically pleasing item requires a
+                        harmonious blend of design and technical prowess.
+                      </li>
+                      <li>
+                        <span class="font-bold">Utility:</span> This item is
+                        popular and essential across a wide range of platforms,
+                        highlighting its universal importance.
+                      </li>
+                      <li>
+                        <span class="font-bold">Clarity:</span> The instructions
+                        are well-structured and straightforward, facilitating
+                        ease of comprehension for developers.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="side-nav-list-desc default-label">
+                  {{ currentSelectedPrompt?.score }}
+                </div>
+              </div>
+              <div class="col-sm-12 side-nav-list">
+                <div class="side-nav-list-header m-0">Tags</div>
+                <div class="side-nav-list-desc default-label">
+                  <p class="fs-12 m-0 col-grey">
+                    Tags help to optimise search for the prompts
+                  </p>
+                  <span
+                    *ngFor="let tag of currentSelectedPrompt?.promptTags"
+                    class="d-inline-flex tags-list"
+                  >
+                    {{ tag.name }}
+                  </span>
+                </div>
+              </div>
+              <div class="col-sm-6 side-nav-list">
+                <div class="side-nav-list-header">Category</div>
+                <div class="side-nav-list-desc default-label">
+                  {{ currentSelectedPrompt?.category?.name }}
+                </div>
+              </div>
+              <div class="col-sm-6 side-nav-list">
+                <div class="side-nav-list-header">Framework</div>
+                <div class="side-nav-list-desc default-label">
+                  {{ currentSelectedPrompt?.framework?.name }}
+                </div>
+              </div>
+              <div class="col-sm-12 side-nav-list attachment-wrapper">
+                <div
+                  class="d-inline-flex align-items-center m-0 side-nav-list-header"
+                >
+                  Attachments
+                  <i class="fs-12">{{
+                    currentSelectedPrompt?.attachments?.length
+                  }}</i>
+                </div>
+                <div class="side-nav-list-desc default-label">
+                  <p class="fs-12 m-0 col-grey">
+                    The following supporting document explains what the prompt
+                    does
+                  </p>
+                  <div
+                    *ngFor="
+                      let attachment of currentSelectedPrompt?.attachments
+                    "
+                    class="attachment-list"
+                  >
+                    <a
+                      href="{{ attachment.filePath }}"
+                      target="_blank"
+                      download="{{ attachment.filePath }}"
+                    >
+                      <img
+                        src="../../../assets/icons/download.svg"
+                        height="15"
+                        width="15"
+                        alt="download"
+                      />
+                      <span class="default-label">{{
+                        attachment.fileName
+                      }}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Flagging History">
+          <div class="row">
+            <div
+              class="col-sm-12 pe-0 data-table"
+              *ngIf="currentTab === availableTabs[1]"
+            >
+              <data-table
+                [columnHeaders]="columnHeaders"
+                [tableData]="promptData"
+                [loading]="loading"
+                [totalCount]="totalCount"
+                [pageSize]="pageSize"
+                [activeSort]="sortField"
+                [illustrationType]="2"
+                [emptyStateTitle]="'No Flags Raised!'"
+                [emtptyStateDescription]="'Seems like all is well'"
+                (matTableChange)="onPromptGridChange($event)"
+                [matsortDirection]="sortDirection"
+              >
+              </data-table>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Usage History">
+          <div class="row">
+            <div
+              class="col-sm-12 pe-0 data-table"
+              *ngIf="currentTab === availableTabs[2]"
+            >
+              <data-table
+                [columnHeaders]="columnHeaders"
+                [tableData]="promptData"
+                [loading]="loading"
+                [totalCount]="totalCount"
+                [pageSize]="pageSize"
+                [activeSort]="sortField"
+                [emptyStateTitle]="'No Prompts Used, Yet'"
+                (matTableChange)="onPromptGridChange($event)"
+                [matsortDirection]="sortDirection"
+              >
+              </data-table>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </side-nav-drawer>
+</div>

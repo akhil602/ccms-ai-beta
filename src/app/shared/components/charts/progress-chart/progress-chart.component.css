@@ -1,0 +1,7 @@
+.chart-label{
+  width:100px !important;
+}
+
+canvas#barChart {
+  background-color: #f00;
+}

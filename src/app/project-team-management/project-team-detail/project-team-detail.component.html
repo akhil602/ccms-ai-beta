@@ -1,0 +1,230 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-end main-wrapper">
+    <div class="content-wrapper">
+
+    <div class="page-header">
+      <div class="row">
+        <div class="col-sm-12 d-inline-flex">
+          <div>
+            <a class="nav-back" (click)="onNavigationClick.emit()">Project Team Management</a>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 d-inline-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <h1>{{projectInfo.name}} ({{totalCount}})</h1>
+            </div>
+            <div class="d-flex page-header-actions position-relative">
+               <button class="mr-10 btn btn-default" (click)="onAddNewCondingConventionClick('addBoards');" 
+               *ngIf="availableBoards?.length < 2; else jiraBoardDropdown">Add Jira Board</button>
+               <ng-template #jiraBoardDropdown>
+                <div class="dropdown-wrapper jira-dropdown-wrapper">
+                  <filter-dropdown [placeholder]="jiraBoardPlaceholder"
+                    [dropdownItems]="availableBoards"
+                    (onChange)="onJiraBoardSelect()"
+                    ></filter-dropdown>
+                  </div>
+                </ng-template>
+
+               <button class="mr-10 btn btn-default" *ngIf="projectInfo?.codingConventions?.length === 0; else coventionDropdown"
+                (click)="onAddNewCondingConventionClick('addCodingConvention');"
+               >Add Coding Convention</button>
+               <ng-template #coventionDropdown>
+                  <div class="dropdown-wrapper">
+                    <filter-dropdown [placeholder]="codingConventionPlaceholder"
+                      [dropdownItems]="availableCodingConventions"
+                      (onChange)="onCodingConventionSelect($event)"
+                    ></filter-dropdown>
+                  </div>
+               </ng-template>
+               <div class="d-flex">
+                 <button class="btn btn-primary" (click)="showFilterOptions = !showFilterOptions">
+                  <img src="./../../../../assets/icons/filter.svg" alt="Filter Options">
+                </button>
+                 <div class="filter-options" *ngIf="showFilterOptions">
+                  <p (click)="toggleNav()">Add Team Member</p>
+                  <p>Deactivate Team</p>
+                 </div>
+               </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-body">
+       <div class="row">
+         <div class="col-sm-12">
+          <div class="data-table">
+            <div class="prog-manag-data-table-wrapper">
+              <data-table
+              [columnHeaders]="columnHeaders"
+              [loading]="loading"
+              [tableData]="projectTeamData"
+              [totalCount]="totalCount"
+              [activeSort]="filterParameter.sortField"
+              [pageSize]="pageSize"
+              (matTableChange)="onProjectTeamGridChange($event)"
+              (onActionClicked)="onActionClicked($event)"
+            ></data-table>
+            </div>
+          </div>
+         </div>
+       </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+
+
+<add-member-detail [existingTeamsData]="projectTeamData" [projectName]="projectInfo.name" (refreshTeamMember)="fetchProjectTeamData()"></add-member-detail>
+
+
+<form [formGroup]="addBoardForm">
+  <side-nav-drawer [(toggle)]="isClicked" [width]="41.7" class="sidenav-wrapper">
+    
+    <div class="side-nav-header">
+      <div class="row">
+        <div class="col-sm-12" *ngIf="currentSelectedSideBar === 'addCodingConvention' else addBoardHeader">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex">
+              <h3 class="mr-10 sidenav-header">Coding Conventions</h3>
+              <div class="dropdown-wrapper filled">
+                <filter-dropdown [selectedItem]="selectedServiceItem"
+                  [dropdownItems]="isAddBarOpen ? getRemainingServiceType() : availableServiceTypes"
+                  [disabled]="!isAddBarOpen"
+                  (onChange)="selectedServiceItem = $event"
+                ></filter-dropdown>
+              </div>
+            </div>
+            <div class="d-flex">
+              <span (click)="closeSideNav()" title="close" class="cursor-pointer close-nav"></span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center justify-content-start header-desc">
+          <p class="secondary-label">Choose a category and specify your team's coding conventions. You can edit them later as needed</p>
+        </div>
+        <div class="d-flex align-items-center justify-content-between info-coding-conventions">
+          <div class="d-flex align-items-center">
+            <span class="info-icon">
+              <img src="../../../assets/icons/info-black.svg" alt="score-info" class="cursor-pointer" />
+            </span>
+            Add the coding convention using double forward slashes (//) 
+          </div>
+          <div class="col-blue cursor-pointer">Show Example</div>
+        </div>
+      </div>
+      <ng-template #addBoardHeader>
+        <div class="col-sm-12">
+          <div class="d-flex align-items-center justify-content-between">
+            <h3 class="mr-10 sidenav-header">Add Jira Board</h3>
+            <div class="d-flex">
+              <span (click)="closeSideNav()" title="close" class="cursor-pointer close-nav"></span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-start header-desc">
+            <p class="secondary-label">To add Jira board, connect your Jira account by providing the details below.</p>
+          </div>
+        </div> 
+      </ng-template>
+      </div><!--Row ends here-->
+    </div>
+    
+
+    <div class='side-nav-body'>
+        <div class="row">
+          <div class="col-sm-12" *ngIf="currentSelectedSideBar === 'addCodingConvention' else addBoardBody">
+            <textarea rows="3" class="w-100" [(ngModel)]="currentCodingConvention" [disabled]="isEditable" [placeholder]="placeholder" [ngModelOptions]="{standalone: true}">
+            </textarea>
+            <!-- <text-editor [editorId]="projectInfo.id" [data]="currentCodingConvention"
+              (onContentChange)="onContentChange($event)"
+            ></text-editor> -->
+          </div>
+          <ng-template #addBoardBody>
+            <div class="row">
+
+              <div class="col-sm-12">
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header"> 
+                    Email ID
+                    <sup class="col-danger">*</sup>
+                  </div>
+                  <input type="email" placeholder="Enter Email ID" class="w-100" formControlName="emailId">
+                </div>
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header"> 
+                    Jira Board Name
+                    <sup class="col-danger">*</sup>
+                  </div>
+                  <input type="text" placeholder="Enter the Name of your Jira Board" class="w-100" formControlName="name">
+                </div>
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header"> 
+                    Project Board Id
+                    <sup class="col-danger">*</sup>
+                  </div>
+                  <input type="text" placeholder="Enter Project Board Id" class="w-100" formControlName="projectBoardId">
+                </div>
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header"> 
+                    Project Board URL
+                    <sup class="col-danger">*</sup>
+                  </div>
+                  <input type="text" placeholder="Enter the URL of your Jira Board" class="w-100" formControlName="projectDomainUri">
+                </div>
+                <div class="col-sm-12 side-nav-list">
+                  <div class="side-nav-list-header"> 
+                    Jira API Token
+                    <sup class="col-danger">*</sup>
+                  </div>
+                  <input type="email" placeholder="Enter Jira API Token" class="w-100" formControlName="apiToken">
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-sm-12 mt-3">
+                <p class="m-0 secondary-label">
+                  To generate your API token, 
+                  <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">
+                    click here.
+                  </a>
+                </p> 
+                <p class="secondary-label">
+                  For instructions on how to generate API tokens, 
+                  <a href="https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/" target="_blank">
+                    click here
+                  </a>
+                </p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    
+      <div class='side-nav-footer'>
+        <div class="footer-nav-btn">
+          <ng-container *ngIf="currentSelectedSideBar === 'addCodingConvention' else addBoardFooter">
+            <button class="mr-10 btn btn-default" type="button" (click)="closeSideNav()">Cancel</button>
+            <button class="btn btn-primary" type="button"
+              *ngIf="isAddBarOpen else editButton"
+              (click)="onUpsertConventions(false)">Add</button>
+            <ng-template #editButton>
+              <button class="btn btn-primary" type="button"
+                (click)="onUpsertConventions(true)"
+                *ngIf="isEditable">Edit</button>
+              <button class="btn btn-primary" type="button"
+                (click)="onUpsertConventions(true)" *ngIf="!isEditable">Save</button>
+            </ng-template>
+          </ng-container>
+          <ng-template #addBoardFooter>
+            <button class="mr-10 btn btn-default" type="button" (click)="clearForm()">Clear</button>
+            <button class="btn btn-primary" type="button" (click)="addBoardDetails()" [disabled]="!addBoardForm.valid">Submit</button>
+          </ng-template>
+
+        </div>
+      </div>  
+
+  </side-nav-drawer>
+</form>

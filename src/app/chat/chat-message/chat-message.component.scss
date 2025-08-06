@@ -1,0 +1,237 @@
+// Remove default styles provided by theme
+::ng-deep {
+    p {
+        margin: 0!important;
+    }
+}
+
+.messages {
+    scroll-behavior: smooth;
+}
+.chat-text-section {
+    min-height: 100%;
+    position: relative;
+}
+
+.copy-icon-wrapper-div {
+    width: 50px;
+    min-width: 50px;
+}
+
+.search-result-text {
+    width: calc(100% - 100px);
+}
+
+
+.extended-width-chat-text {
+    max-width: 1303px;
+}
+
+.search-text-inner-div {
+    background: #FFFFFF;
+    padding: 10px 110px 10px 15px;
+    position: relative;
+    font-size: 14px;
+    font-weight: 400;
+    color: #343A3F;
+    border-radius: 7px;
+}
+
+.assistant-blinker {
+    background: #FFFFFF;
+    height: 41px;
+    width: 821px;
+    display: flex;
+    align-items: center;
+    border-radius: 7px;
+    > div {
+        height: 21px;
+        width: 5px;
+        background-color: #FFC71D;
+        margin-left: 15px;
+        animation: cursor-blink 1s steps(1) infinite;
+    }
+}
+
+@keyframes cursor-blink {
+    50% {
+        background-color: transparent;
+    }
+    100% {
+        background-color: #FFC71D;
+    }
+}
+
+.chat-search-actions {
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 22px;
+    z-index: 1;
+    display: flex;
+    .icons{
+        margin-left: 15px;
+    }
+}
+
+.margin-top-20 {
+    margin-top: 20px;
+}
+
+.promt-text-wrapper {
+    border-radius: 7px;
+    background: #DCE4FF;
+    padding: 10px 15px;
+    max-width: calc(100% - 200px);
+}
+
+.promt-text {
+    font-size: 14px;
+    color: #343A3F;
+}
+
+.action-icons {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+}
+
+.person-icon {
+    margin-left: 10px;
+}
+
+.prompt-suggetion-wrapper {
+    gap: 10px;
+    position: absolute;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 100px;
+    bottom: 0;
+}
+.prompt-suggetion {
+    cursor: pointer;
+    height: 100%;
+    border: 1px solid #DDE1E6;
+    background-color: #FFFFFF;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 5px;
+    a {
+        color: #533BEE;
+        font-size: 13px;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+.prompt-suggetion:hover {
+    background-color: #F2F5FF;
+}
+
+.prompt-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: #343A3F;
+}
+
+.prompt-desc {
+    font-size: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+
+.chat-message-edit-mode {
+    textarea {
+        width: 700px;
+        border: none;
+        outline: none;
+        border-bottom: 1px solid #533BEE;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+:host::ng-deep {
+    .img-wrapper {
+        height: 40px;
+        width: 40px;
+        color: #3B2BB4;
+        margin-left: 10px;
+        background: #F2F5FF;
+        border: 1px solid #C2D0FF;
+        font-family: 'PublicSans-Medium', Arial, Helvetica, sans-serif;
+    }
+}
+
+::ng-deep .mat-mdc-tooltip-panel-above .mat-mdc-tooltip::after {    
+    bottom: -15px;
+    left: calc(50% - 8px);
+    transform: translateY(-58%);    
+    border: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid #002675;
+}
+
+.chat-like{
+    background: url(/assets/icons/like-icon.svg) no-repeat;   
+    background-position: 0px 0px;
+    width: 20px;
+    height: 16px;    
+}
+
+.chat-like:hover{
+    background: url(/assets/icons/like-hover.svg) no-repeat;    
+}
+
+.chat-like-highlight{
+    background: url(/assets/icons/like-highlight.svg) no-repeat;   
+    background-position: 0px 0px;
+    width: 20px;
+    height: 16px;
+}
+
+.chat-dislike{
+    background: url(/assets/icons/dislike-icon.svg) no-repeat;    
+    background-position: 0px 0px;
+    width: 20px;
+    height: 16px;
+}
+
+.chat-dislike:hover{
+    background: url(/assets/icons/dislike-hover.svg) no-repeat;    
+}
+
+.chat-dislike-highlight{
+    background: url(/assets/icons/dislike-highlight.svg) no-repeat;    
+    background-position: 0px 0px;
+    width: 20px;
+    height: 16px;
+}
+
+.visual-indicator {
+    position: absolute;
+    top: 0;
+    background: #FFF;
+    border-radius: 40px;
+    border: 2px solid #F4F7FC;
+    height: 28px;
+    width: 28px;
+    padding: 2px;
+    text-align: center;
+}
+
+.visual-indicator-right{
+    right: -14px;
+}
+.visual-indicator-left{
+    left: -14px;
+    background: #DCE4FF;
+}

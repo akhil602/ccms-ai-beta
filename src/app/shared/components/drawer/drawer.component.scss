@@ -1,0 +1,31 @@
+.drawer-container {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1031;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+  }
+
+  .close-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    margin: 20px;
+  }
+
+
+  .close-nav{
+    background: url(/assets/icons/close.svg) no-repeat;
+    background-position: 0px 0px;
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    &:hover {
+      background: url(/assets/icons/close-highlight.svg) no-repeat;
+    }
+}

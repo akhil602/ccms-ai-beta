@@ -1,0 +1,171 @@
+.custom-tabs .mat-mdc-tab-header {
+    padding: 1rem 0 0 1.9rem;
+    background-color: #f4f7fc;
+    border-bottom: 1px solid #D4DDE9;
+}
+.custom-tabs.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+    flex-grow: unset;
+    padding: 0.5rem;
+    min-width: 20px;
+    height: auto;
+    margin-right: 40px;
+}
+.custom-tabs .mat-mdc-tab .mdc-tab__text-label {
+    color: #354355;
+    letter-spacing: 0;
+}
+.custom-tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: #533BEE;
+}
+.custom-tabs .mdc-tab-indicator .mdc-tab-indicator__content {
+    border-bottom-color: #533BEE;
+}
+.custom-tabs .mat-mdc-tab-body-wrapper {
+    height: calc(100vh - 235px);
+    background-color: #ffffff;
+}
+.custom-tabs .mat-mdc-tab-body-content {
+    color: #354355;
+    padding: 1.25rem 1.9rem 0;
+}
+
+
+/* Table style starts here */
+.data-table .mat-mdc-table{
+    table-layout: fixed;
+}
+.data-table .tab-pane{
+    overflow: auto;
+    max-height: calc(100vh - 335px);
+}
+
+.data-table .cdk-header-row,
+.data-table .cdk-row {
+    min-height: 2rem;
+}
+
+.data-table .cdk-header-row {
+    border-top: 1px solid #EEF3F9;
+}
+
+.data-table .mat-mdc-table .cdk-header-cell .mat-sort-header-content {
+    font-family: 'PublicSans-SemiBold', Arial, Helvetica, sans-serif;
+}
+
+.data-table .mat-mdc-table .cdk-header-cell,
+.data-table .mat-mdc-table .cdk-cell {
+    height: 45px;
+    color: #354355;
+    font-size: 13px;
+    padding: 7px 10px;
+    line-height: 140%;
+    align-items: center;
+    border-color: #D4DDE9;
+}
+
+.data-table .mat-mdc-table .cdk-header-cell {
+    height: 38px;
+    line-height: 22px;
+    border-top: 1px solid #EEF3F9;
+}
+.mat-mdc-row:nth-child(2n){
+    background-color:#FAFBFF;
+}
+
+
+/* Tooltip style */
+/* Override Default Tooltip Styling */
+.mat-mdc-tooltip-panel .mat-mdc-tooltip .mdc-tooltip__surface {
+    background: #002675;
+    font-size: 13px;
+    color: #FFFFFF;
+}
+
+/* Arrow pointing downwards when Tooltip Position Above */
+.mat-mdc-tooltip-panel-above .mat-mdc-tooltip::after {
+    content: '';
+    position: absolute;
+    border: 10px solid #000;
+    border-color: #002675 transparent transparent transparent;
+    bottom: -28px;
+    left: calc(50% - 10px);
+    transform: translateY(-50%);
+}
+
+/* Arrow pointing upwards when Tooltip Position Below */
+.mat-mdc-tooltip-panel-below .mat-mdc-tooltip::after {
+    content: '';
+    position: absolute;
+    border: 10px solid #000;
+    border-color: transparent transparent #002675 transparent;
+    left: calc(50% - 10px);
+    transform: translateY(-100%);
+}
+
+.mat-mdc-tab-group, .mat-mdc-tab-nav-bar{
+    --mat-tab-header-inactive-ripple-color:none;
+    --mat-tab-header-active-ripple-color:none;
+    --mat-tab-header-inactive-hover-label-text-color: #533BEE;
+    }  
+  
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label{
+      color: #533BEE;
+      font-family: 'PublicSans-Bold';
+    }
+
+
+
+mat-slide-toggle .mdc-switch {
+    width: 50px;
+    border-radius: 25px;
+    border: 1px solid rgba(201, 201, 201, 1);
+}
+mat-slide-toggle .mdc-switch.mdc-switch--checked {
+    border-color: #533BEE;
+}
+mat-slide-toggle .mdc-switch__track::before {
+    border: 0;
+    background-color: #F3F2F2 !important;
+} 
+mat-slide-toggle .mdc-switch__track::after {
+    border: 0;
+    background-color: #533BEE !important;
+}
+mat-slide-toggle .mdc-switch__shadow .mdc-elevation-overlay {
+    bottom: 1px;
+    left: 1px;
+    right: 1px;
+    top: 1px;
+    background-color: #ffffff !important;
+}
+mat-slide-toggle .mdc-switch__icons svg { 
+    display: none;
+}
+mat-slide-toggle .mdc-switch .mdc-switch__handle {
+    height: 24px;
+    width: 24px;
+    box-shadow: 1.6px 0 3.2px 0 rgba(201, 201, 201, 1);
+}
+mat-slide-toggle .mdc-switch .mdc-switch__handle::before,
+mat-slide-toggle .mdc-switch .mdc-switch__handle::after {
+    background: transparent !important;
+}
+/* mat-slide-toggle .mdc-switch .mdc-switch__handle::after {
+    background: #F3F2F2 !important;
+} */
+mat-slide-toggle .mdc-switch .mdc-switch__handle .mdc-switch__shadow{
+    box-shadow: none;
+}
+mat-slide-toggle .mdc-switch .mdc-switch__track {
+    height: 24px;
+    border-radius: 25px;
+}
+mat-slide-toggle .mdc-switch--selected .mdc-switch__handle-track {
+    transform: translateX(calc(100% - 3px));
+}
+/* .mdc-switch__handle-track {
+    left: 1px;
+    right: 1px;
+} */
+/* .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle::after */
+  

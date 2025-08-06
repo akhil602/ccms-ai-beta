@@ -1,0 +1,13 @@
+<ng-container *ngIf="data?.length; else noRecordFound">
+  <canvas baseChart
+    chartType="bar"
+    [datasets]="chartConfig.dataSets"
+    [labels]="chartConfig.labels"
+    [options]="chartConfig.option"
+    [legend]="isLegendVisible">
+  </canvas>
+</ng-container>
+
+<ng-template #noRecordFound>
+  <no-record-found class="no-record-found"></no-record-found>
+</ng-template>

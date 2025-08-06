@@ -1,0 +1,396 @@
+<div class="row">
+  <div class="dashboard-report-section">
+    <ng-container *ngFor="let report of reports">
+      <div class="col report-column-container">
+        <app-reports-section class="w-100 h-100" [report]="report"></app-reports-section>
+      </div>
+    </ng-container>
+  </div>
+
+</div>
+<div class="row">
+  <!-- <div class="col-md-6 card-divider-space view-more-option"> -->
+  <div class="col-md-6 card-divider-space">
+    <div class="two-colum-box">
+      <div class="d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper d-flex">
+              <img src="/assets/icons/delay.svg" alt="Delayed Cases" height="18" class="mr-5">
+              Delayed cases
+            </span>
+            <!-- <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                {{allMatricTypes[matricType]}}
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li *ngFor="let matric of allMatricTypes"><a class="dropdown-item"
+                    (click)='updateTopPrompts(matric)'>{{matric}}</a></li>
+              </ul>
+            </div> -->
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <!-- <div class="promotes-graph charts-wrapper row-colum-box"
+        [ngClass]="topPrompts.totalCount > 0 ? '':'d-flex align-items-center justify-content-center h-100'"
+        *ngIf="isTopPromptsDataLoaded; else loading">
+        <progress-chart *ngIf="!isTopPromptErrorOccurr" [data]="topPrompts.data!" [isLegendVisible]="false">
+        </progress-chart> -->
+      <div class="row-colum-box h-100 w-100 col-grey">
+        <table class="table table-striped w-100 h-100">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th width="50%">Officer</th>
+              <th width="25%">Days Pending</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0001</td>
+              <td>SSP</td>
+              <td class="days-pending">10</td>
+            </tr>
+            <tr>
+              <td>0001</td>
+              <td>SSP</td>
+              <td class="days-pending">10</td>
+            </tr>
+            <tr>
+              <td>0001</td>
+              <td>SSP</td>
+              <td class="days-pending">12</td>
+            </tr>
+            <tr>
+              <td>0001</td>
+              <td>SSP</td>
+              <td class="days-pending">17</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+      <ng-template #loading>
+        <div class="d-flex align-items-center justify-content-center h-100">
+          <mat-spinner class="loader"></mat-spinner>
+        </div>
+      </ng-template>
+      <div *ngIf="isTopPromptErrorOccurr">
+        <error-found class="error-found"></error-found>
+      </div>
+      <span class="more-detail" *ngIf="topPrompts?.data?.length! > 0"
+        (click)="navigateToTopStatsPage(topStatsType.TopPrompts)">View More</span>
+    </div>
+  </div>
+  <!-- <div class="col-md-6 card-divider-space view-more-option"> -->
+  <div class="col-md-6 card-divider-space">
+    <div class="two-colum-box justify-content-start">
+      <div class="row-colum-box d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+
+            <span class="title-wrapper d-flex">
+              <img src="/assets/icons/top-award.svg" height="18" alt="award" class="mr-5">
+              Top Performing Officers
+            </span>
+            <!-- <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                {{allTopContributerMetricType[topContributerMetricType]}}
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li *ngFor="let contributor of allTopContributerMetricType"><a class="dropdown-item"
+                    (click)='updateTopContributer(contributor)'>{{contributor}}</a></li>
+              </ul>
+            </div> -->
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <div class="row-colum-box h-100">
+        <ng-container *ngIf="isTopContributorDataLoaded else topContributorLoader">
+          <div *ngIf="contributors.length > 0">
+            <ul class="contributor-list">
+              <li *ngFor="let contributor of contributors" class="d-flex align-items-center flex-row ">
+                <div class="d-flex align-items-center list-name">
+                  <img *ngIf="contributor.imageSrc; else aliasName" alt="{{contributor.name}}"
+                    src="{{contributor.imageSrc}}">
+                  <ng-template #aliasName>
+                    <div [innerHTML]="contributor.name | shortName" class="short-name"></div>
+                  </ng-template>
+                  <a>
+                    <span class="d-inline-flex mx-2">
+                      {{contributor.name}}
+                    </span>
+                  </a>
+                </div>
+                <div class="val">
+                  <a>
+                    {{contributor.value}} Cases
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div *ngIf="contributors.length === 0 && !istopContributorErrorOccurr"
+            class="d-flex align-items-center justify-content-center h-100">
+            <no-record-found class="no-record-found" title="No Items, Yet" nameProjectTeam=""></no-record-found>
+          </div>
+        </ng-container>
+
+        <div *ngIf="istopContributorErrorOccurr">
+          <error-found class="error-found"></error-found>
+        </div>
+        <ng-template #topContributorLoader>
+          <ul class="contributor-list">
+            <li class="d-flex align-items-center flex-row" *ngFor="let val of values">
+              <div class="d-flex align-items-center list-name skeleton skeleton-list">
+                <span class="contributor-img"></span>
+                <span class="d-inline-flex mx-2 contributor-name"></span>
+              </div>
+              <div class="val skeleton skeleton-list">
+                <span class="d-inline-flex contributor-count"></span>
+              </div>
+            </li>
+          </ul>
+        </ng-template>
+      </div>
+      <!-- <span class="more-detail" *ngIf="contributors.length > 0"
+        (click)="navigateToTopStatsPage(topStatsType.TopContributors)">View More</span> -->
+      <div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="dashBoardType !== dashBoarTypeEnum.Product;">
+  <div class="col-md-6 card-divider-space">
+    <div class="two-colum-box">
+      <div class="d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper d-flex">
+              <img src="/assets/icons/category.svg" alt="category" height="18" class="mr-5">
+              Top Case Categories</span>
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <div class="charts-wrapper">
+        <div class="pie-chart-wrapper">
+          <div style="width: 400px; height: 400px; margin: auto;">
+            <canvas #pieCanvas width="100%" height="100%"></canvas>
+            <!-- <canvas id="pieCanvas" style="width: 400px; height: 400px;"></canvas> -->
+          </div>
+          <!-- <canvas id="pieChart" width="200" height="200"></canvas> -->
+        </div>
+        <div *ngIf="isBugTrendErrorOccur">
+          <error-found class="error-found"></error-found>
+        </div>
+      </div>
+      <!-- <div class="charts-wrapper" *ngIf="isBugTrendDataLoaded; else loading">
+        <trends-chart *ngIf="!isBugTrendErrorOccur" [trendDataSet]="trendChartConfig" [labels]="trendLabels"
+          [isLegendVisible]="false">
+        </trends-chart>
+        <div *ngIf="isBugTrendErrorOccur">
+          <error-found class="error-found"></error-found>
+        </div>
+      </div> -->
+      <div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 card-divider-space view-more-option">
+    <div class="two-colum-box">
+      <div class="row-colum-box d-flex">
+        <div class="d-inline-block w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper d-flex">
+              <img src="/assets/icons/performance.svg" alt="performance" height="18" class="mr-5">
+              Performance By Police Station
+            </span>
+            <!-- <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                {{alltopTeamByMetricTypes[topTeamByMetricType]}} </button>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li *ngFor="let teamMetric of alltopTeamByMetricTypes"><a class="dropdown-item"
+                    (click)='selectTopTeamBy(teamMetric)'>{{teamMetric}}</a></li>
+              </ul>
+            </div> -->
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <div class="row-colum-box h-100">
+
+        <ng-container *ngIf="teamsData">
+          <div class="d-flex h-100"
+            [ngClass]="teamsData.data.length ? '' : 'align-items-center justify-content-center'">
+            <stacked-bar-chart [labels]="labels" [dataSets]="dataSets" [numberOfStack]="2">
+            </stacked-bar-chart>
+            <!-- <ng-container *ngIf="isTopTeamDataLoaded else topTeamLoader">
+              <app-table *ngIf="!isTopTeamDataErrorOccur" [data]="teamsData.data!" [columnHeaders]="teamsColumns"
+                noRecordFoundText="No Teams Created, Yet"></app-table>
+            </ng-container> -->
+          </div>
+        </ng-container>
+
+        <div *ngIf="isTopTeamDataErrorOccur">
+          <error-found class="error-found"></error-found>
+        </div>
+        <ng-template #topTeamLoader>
+          <table class="shimmering-table table w-100">
+            <thead class="thead-light">
+              <th>Project Team</th>
+              <th># of Users Using Prompts</th>
+              <th># of Times Used</th>
+            </thead>
+            <tbody>
+              <td class="skeleton skeleton-project-team">
+                <span class="d-inline-flex mx-2 team-list"></span>
+              </td>
+              <td class="skeleton skeleton-project-team">
+                <span class="d-inline-flex mx-2 team-list"></span>
+              </td>
+              <td class="skeleton skeleton-project-team">
+                <span class="d-inline-flex mx-2 team-list"></span>
+              </td>
+            </tbody>
+          </table>
+        </ng-template>
+      </div>
+      <span class="more-detail" *ngIf="teamsData?.data?.length! > 0"
+        (click)="navigateToTopStatsPage(topStatsType.TopTeams)">View More</span>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="dashBoardType !== dashBoarTypeEnum.Product;">
+  <div class="col-md-12 card-divider-space">
+    <div class="two-colum-box">
+      <div class="d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header" style="margin-bottom: 30px;">
+            <span class="title-wrapper d-flex">
+              <img src="/assets/icons/comparison.svg" alt="comparison" height="18" class="mr-5">
+              FIR VS Investigation Trend
+            </span>
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <div class="line-chart-container">
+        <canvas #lineCanvas></canvas>
+      </div>
+      <div *ngIf="isProgramingLangPromptsErrorOccur">
+        <error-found class="error-found"></error-found>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="col-md-6 card-divider-space">
+    <div class="two-colum-box">
+      <div class="d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper">Top Programming Language Prompts</span>
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+      <div class="promotes-graph charts-wrapper" *ngIf="isProgramingLangPromptsDataLoaded; else loading">
+        <progress-chart *ngIf="!isProgramingLangPromptsErrorOccur" [data]="programingLangPromptsData"
+          [isLegendVisible]="false">
+        </progress-chart>
+      </div>
+      <div *ngIf="isProgramingLangPromptsErrorOccur">
+        <error-found class="error-found"></error-found>
+      </div>
+    </div>
+  </div> -->
+  <!-- <div class="col-md-6 card-divider-space">
+    <div class="two-colum-box">
+      <div class="row-colum-box d-flex">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper">Programming Language Usage</span>
+          </div>
+
+        </div>
+        <div class="d-inline-block w-25 text-end">
+          <span class="icon-download">
+            <img src="/assets/icons/download-icon.svg">
+          </span>
+        </div>
+      </div>
+
+      <div class="row-colum-box programing-lang charts-wrapper" *ngIf="isProgramingLangDataLoaded  else loading">
+        <stacked-bar-chart *ngIf="!isProgramingLangErrorOccur" [dataSets]="getProgramingLanguage()"
+          [labels]="stackedLabels"></stacked-bar-chart>
+      </div>
+      <div *ngIf="isProgramingLangErrorOccur">
+        <error-found class="error-found"></error-found>
+      </div>
+      <ng-template #loading>
+        <mat-spinner class="loader"></mat-spinner>
+      </ng-template>
+
+    </div>
+  </div> -->
+</div>
+<!-- <div class="row">
+  <div class="col-md-12">
+    <div class="one-colum-box">
+      <div class="program-diagram-header">
+        <div class="d-flex w-75">
+          <div class="row-2-header">
+            <span class="title-wrapper">Top 10 Keywords Searched</span>
+          </div>
+        </div>
+      </div>
+      <div class="program-diagram-body">
+        <ng-container *ngIf="isTopKeyWordDataLoaded else topKeyWordLoader">
+          <keyword-chart class="doughnut-chart-wrapper" *ngIf="!isTopKeyWordErrorOccur" [data]="topSearchkeywords!"
+            [isLegendVisible]="false">
+          </keyword-chart>
+        </ng-container>
+        <div *ngIf="isTopKeyWordErrorOccur">
+          <error-found class="error-found"></error-found>
+        </div>
+        <ng-template #topKeyWordLoader>
+          <mat-spinner class="loader"></mat-spinner>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div> -->

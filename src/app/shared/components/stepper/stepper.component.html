@@ -1,0 +1,11 @@
+<div class="stepper col-dark-grey">
+    <div class="step d-flex align-items-center" *ngFor="let item of labels; index as i"
+        [ngClass]="{'col-blue font-medium': i + 1 === activeStep}">
+        <span *ngIf="i + 1 >= activeStep" class="count" [ngClass]="{'active font-medium': i + 1 === activeStep}">{{i +
+            1}}</span>
+        <span *ngIf="i + 1 < activeStep"><img src="/assets/icons/step-complete.svg" alt="Completed"></span>
+        <span
+            [ngClass]="{'col-grey': i + 1 > activeStep, 'col-dark-grey': i + 1 < activeStep, 'font-medium': i + 1 === activeStep}">{{item.label}}</span>
+        <span class="divider" *ngIf="i + 1 < labels.length"></span>
+    </div>
+</div>

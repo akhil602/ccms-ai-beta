@@ -1,0 +1,40 @@
+<div class="sidebar-wrapper">
+  <div class="sidebar">
+    <ul class="p-0">
+      <li routerLink="/dashboard" routerLinkActive="active">
+        <img src="/assets/icons/dashboard.svg" alt="dashboard" class="active-img" />
+        <img src="/assets/icons/dashboard-black.svg" alt="dashboard" class="not-active-img" />
+        <div class="hover-menu">
+          <img src="/assets/icons/dashboard.svg" alt="dashboard" />
+          <span class="hover-menu-text">Dashboard</span>
+        </div>
+      </li>
+      <li routerLink="/chat" routerLinkActive="active">
+        <img src="/assets/icons/chat.svg" alt="chat" class="active-img" />
+        <img src="/assets/icons/chat-black.svg" alt="chat" class="not-active-img" />
+        <div class="hover-menu">
+          <img src="/assets/icons/chat.svg" alt="chat" />
+          <span class="hover-menu-text">Chat</span>
+        </div>
+      </li>
+      <li routerLink="/prompt" routerLinkActive="active">
+        <img src="/assets/icons/prompt.svg" alt="prompt" class="active-img" />
+        <img src="/assets/icons/prompt-black.svg" alt="prompt" class="not-active-img" />
+        <div class="hover-menu" routerLink="/prompt">
+          <img src="/assets/icons/prompt.svg" alt="prompts" />
+          <span class="hover-menu-text">Cases</span>
+          <!-- <span class="hover-menu-text">Prompts</span> -->
+        </div>
+      </li>
+      <li routerLink="/project-management" routerLinkActive="active">
+        <img src="/assets/icons/people.svg" alt="Project Team Management" class="active-img" />
+        <img src="/assets/icons/people-black.svg" alt="Project Team Management" class="not-active-img" />
+        <div class="hover-menu">
+          <img src="/assets/icons/people.svg" alt="Project Team Management" />
+          <span class="hover-menu-text">Project Team Management</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  {{Roles}}
+</div>

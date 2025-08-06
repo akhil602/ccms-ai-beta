@@ -1,0 +1,15 @@
+.project-data-table-wrapper{
+  padding: 1.25rem 1.9rem 0;
+  height: calc(100vh - 170px);
+}
+
+.project-data-table-wrapper .data-table {
+  position: initial;
+}
+
+:host::ng-deep .data-table .tab-pane {
+  max-height: calc(100vh - 245px);
+}
+:host::ng-deep .data-table .mat-mdc-table {
+  max-height: calc(100vh - 250px);
+}

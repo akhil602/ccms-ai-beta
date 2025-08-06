@@ -1,0 +1,8 @@
+<div class="legends-container">
+    <div class="legend-column" *ngFor="let legend of legends">
+        <span class="legend-col" [style.background-color]="legend.bgColor"></span>
+        <div class="legend-title">
+            {{legend.label}}
+        </div>
+    </div>  
+</div>

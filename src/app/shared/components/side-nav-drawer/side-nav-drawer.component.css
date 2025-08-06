@@ -1,0 +1,79 @@
+.side-drawer-wrapper {
+    position: fixed;
+    z-index: 99999;
+    height: 100%;
+    top: 0;
+    right: 0;
+    background-color: rgba(0,0,0,0.6);
+}
+
+::ng-deep .sidenav-wrapper {
+  padding: 30px;
+}
+
+::ng-deep .sidenav-wrapper .sidenav-header {
+  color: #050059;
+  font-size: 20px;
+  line-height: 140%;
+  text-transform: capitalize;
+  font-family: 'Barlow-SemiBold', Arial, Helvetica, sans-serif;  
+}
+
+::ng-deep .side-nav-list { 
+  margin-top: 1.25rem;
+}
+
+::ng-deep .side-nav-list .side-nav-list-header { 
+  color: #002675;
+  line-height: 18px;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  font-family: 'PublicSans-SemiBold';
+}
+
+::ng-deep .side-nav-list .side-nav-list-desc { 
+  line-height: 18px;
+}
+::ng-deep .footer-nav-btn {
+  margin-top: 20px;
+}
+
+.sidenav {
+    position: absolute;
+    height: 100%;
+    width: 0;
+    top: 0;
+    right: 0;
+    transition: 0.4s;
+    overflow-x: hidden;
+    background-color: #ffffff;
+  }
+  .sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+  }
+
+::ng-deep .sidenav-wrapper .custom-tabs .mat-mdc-tab-body-wrapper {
+    height: calc(100vh - 164px);
+  }
+::ng-deep .sidenav-wrapper .data-table .mat-mdc-table {
+    max-height: calc(100vh - 252px);
+  }
+  
+::ng-deep .sidenav-wrapper .data-table .tab-pane {
+    max-height: calc(100vh - 216px);
+  }
+  ::ng-deep .close-nav {
+    background: url(/assets/icons/close.svg) no-repeat 0 0;
+    width: 18px;
+    height: 18px;
+  }
+  
+  ::ng-deep .close-nav:hover {
+    background-image: url(/assets/icons/close-highlight.svg);
+  }
+  
+  

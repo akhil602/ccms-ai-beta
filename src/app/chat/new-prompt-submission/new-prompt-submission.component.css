@@ -1,0 +1,12 @@
+@import '../../shared/components/side-nav-drawer/side-nav-drawer.component.css';
+@import '../../prompt-management/prompt-management/prompt-management.component.css';
+
+::ng-deep .mat-drawer.mat-sidenav {
+    display: block;
+    overflow: visible;
+    visibility: visible !important;
+}
+
+textarea {
+    min-height: 128px;
+}

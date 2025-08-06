@@ -1,0 +1,9 @@
+<mat-sidenav-container class="drawer-container" (backdropClick)="close()">
+    <mat-sidenav style="width: 41%" #sidenav (keydown.escape)="close()" position="end" mode="over"
+        [fixedInViewport]="true" disableClose>
+        <ng-content></ng-content>
+        <button class="close-button" (click)="close()">
+            <span title="close" class="cursor-pointer close-nav"></span>
+        </button>
+    </mat-sidenav>
+</mat-sidenav-container>

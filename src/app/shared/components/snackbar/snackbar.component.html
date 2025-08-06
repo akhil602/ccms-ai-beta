@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-between toaster-message"
+    [ngClass]="{'success': data.status === snackbarEnum.SUCCESS,'error': data.status === snackbarEnum.ERROR }">
+    <div class="d-flex">
+        <img class="me-2 library-search-icon" src="\assets\icons\alert-white.svg" alt="alert" *ngIf="data.status === snackbarEnum.ERROR; else successImg">
+        <ng-template #successImg>
+            <img class="me-2 library-search-icon" src="\assets\icons\success.svg" alt="Success">
+        </ng-template>
+        <p>{{data.message}}</p>
+    </div>
+    <button (click)="close()">
+        <img class="library-search-icon" src="\assets\icons\cross-white.svg" alt="Close">
+    </button>
+</div>

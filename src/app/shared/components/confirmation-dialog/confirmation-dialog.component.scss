@@ -1,0 +1,21 @@
+.confirm-dialog-wrapper {
+    width: 500px;
+    padding: 30px;
+    .confirm-dialog-title {
+        color: #050059;
+        font-family:'Barlow-SemiBold';
+        font-size: 20px;
+        line-height: 140%;
+        padding-bottom: 10px;
+    }
+
+    .confirm-dialog-content{
+        color: #354355;        
+        padding-bottom: 30px;  
+        line-height: normal;      
+    }
+}
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface{
+    box-shadow: none;
+}
+

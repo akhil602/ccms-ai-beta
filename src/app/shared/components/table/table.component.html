@@ -1,0 +1,29 @@
+<div *ngIf="!isDataEmpty(); else noRecordFound">
+
+  <div class="epulse-table" >
+    <table class="table table-striped" aria-describedby="dev">
+      <thead>
+        <tr>
+          <th [style.width]="col.width+widthType "
+              [style.text-align]="col.alignment === undefined ? 'left' : col.alignment"
+            scope="col" *ngFor="let col of columnHeaders">{{col.headerData.header}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of data">
+          <td  class="align-middle" *ngFor="let col of columnHeaders" [style.text-align]="col.alignment === undefined ? 'left' : col.alignment">
+            <div *ngIf="col.headerData?.fieldType! === headerFieldType.Alink">
+              <a>{{item[col.headerData.field]}}</a>
+            </div>
+            <div *ngIf="col.headerData?.fieldType === headerFieldType.Text">
+              {{item[col.headerData.field]}}
+            </div>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #noRecordFound>
+  <no-record-found class="no-record-found" [title]="noRecordFoundText"></no-record-found>
+</ng-template>

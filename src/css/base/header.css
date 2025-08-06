@@ -1,0 +1,38 @@
+.users-log-container a {
+    padding-right: 30px;
+}
+
+.users-log .divider {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.users-log-container a {
+    margin-top: 10px;
+}
+
+.users-log .divider p {
+    margin: 0;
+    padding: 0;
+}
+
+.users-log .divider .name {
+    font-family: 'Barlow-SemiBold';
+    font-size: 14px;
+    color: #050059;
+}
+
+.users-log .divider > img {
+    width: 36px;
+    height: 36px;
+    border-radius: 36px;
+    margin-right: 10px;
+}
+
+.users-log .divider .down-aerrow-icon {
+    padding-left: 5px;
+}
+
+.dropdown-toggle::after{
+    display: none;
+}

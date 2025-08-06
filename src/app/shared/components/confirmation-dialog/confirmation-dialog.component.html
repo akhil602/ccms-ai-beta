@@ -1,0 +1,11 @@
+<div class="confirm-dialog-wrapper">
+    <h1 class="confirm-dialog-title">{{modalData.title}}</h1>
+    <div *ngIf="modalData.message; else messageWithHTML" class="confirm-dialog-content">{{modalData.message}}</div>
+    <ng-template #messageWithHTML>
+        <div class="confirm-dialog-content" [innerHTML]="modalData.messageWithHTML"></div>
+    </ng-template>
+    <div class="confirm-dialog-footer">
+        <button class="btn btn-primary-hollow mr-10" (click)="onClose()">{{modalData.closeButtonText}}</button>
+        <button class="btn btn-cancel" (click)="onAction()">{{modalData.actionButtonText}}</button>      
+    </div>
+</div>

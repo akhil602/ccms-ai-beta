@@ -1,0 +1,7 @@
+<div class="dropdown-wrapper custom-select">
+    <mat-form-field class="dropdown">
+        <mat-select [(value)]="selection" placeholder="Select a Category" (selectionChange)="onItemSelect($event)">
+            <mat-option *ngFor="let val of items" [value]="val.id">{{ val.name }}</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>

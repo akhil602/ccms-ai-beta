@@ -1,0 +1,114 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-end main-wrapper">
+    <div class="content-wrapper">
+      <!--Page header Starts here-->
+      <div *ngIf="header" class="page-header">
+        <div class="row">
+          <div class="col-sm-12 d-inline-flex">
+            <div>
+              <a (click)="navigateToDashboardPage()" class="nav-back">Dashboard</a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12 d-inline-flex justify-content-between">
+            <div class="d-flex align-items-center">
+              <h1 class="title">{{ header }}</h1>
+              <div class="dropdown-wrapper filled" *ngIf="!isTotalCostVisible()">
+                <filter-dropdown [dropdownItems]="dropdownItems" [selectedItem]="selectedItem"
+                  (onChange)="onServiceTypeChange($event)" />
+              </div>
+            </div>
+            <div class="d-flex justify-content-end page-header-right">
+              <!-- Data count dropdown starts here-->
+              <div *ngIf="isMetricChangeFilterVisible()" class="d-flex align-items-center show-top">
+                <label class="d-flex align-items-center lbl">Show Top</label>
+                <mat-form-field>
+                  <mat-select [(ngModel)]="selectedCountValue">
+                    <mat-option *ngFor="let record of topRecordsDropDownValues" [value]="record.value"
+                      (onSelectionChange)="onCountChange($event)">
+                      {{record.label}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div *ngIf="showSubmitPromptButton">
+                <div class="d-flex">
+                  <button class="btn btn-primary" type="button" (click)="toggleDrawer()">
+                    Submit Prompt
+                  </button>
+                </div>
+              </div>
+              <!-- Metric dropdown starts here-->
+              <div *ngIf="isMetricChangeFilterVisible()" class="d-flex align-items-center useby">
+                <label class="d-flex align-items-center lbl">by</label>
+                <mat-form-field>
+                  <mat-select [(ngModel)]="selectedMetricValue">
+                    <mat-option *ngFor="let record of sortByFilterDropDownValues" [value]="record.value"
+                      (onSelectionChange)="onMetricChange($event)">
+                      {{record.label}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <!-- Date picker starts here -->
+              <div *ngIf="isMetricChangeFilterVisible()" class="d-flex align-items-center useby">
+                <label class="d-flex align-items-center lbl date-picker-label">for</label>
+                <div class="d-flex text-end custome-calendar">
+                  <mat-form-field>
+                    <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
+                    <mat-date-range-picker #picker></mat-date-range-picker>
+                    <mat-date-range-input [formGroup]="dateRange" [rangePicker]="picker">
+                      <input matStartDate formControlName="start">
+                      <input matEndDate formControlName="end">
+                    </mat-date-range-input>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!--Usage section-->
+              <div class="usage-count d-inline-flex justify-content-between align-items-center" *ngIf="isTotalCostVisible()">
+                <span class="d-inline-flex align-items-center font-medium usage-count-name">TOTAL COST</span>
+                <span class="usage-count-number">{{ totalCost }}</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Data body starts here-->
+      <div class="page-body">
+        <div class="row">
+          <div class="data-table-outer-wrapper" *ngIf="!isException">
+            <div class="col-sm-12 data-table">
+              <div class="top-promt-data-table-wrapper">
+                <data-table [columnHeaders]="columnHeaders" [loading]="loading" [tableData]="topStatData"
+                  [totalCount]="totalCount" [activeSort]="sortField" [matsortDirection]="sortDirection"
+                  [pageSize]="pageSize" [updateTableDataExplicitly]="true" [emptyStateTitle]="emptyStateTitle"
+                  [emtptyStateDescription]="emtptyStateDescription" [illustrationType]="illustrationType"
+                  (matTableChange)="onTopStatGridChange($event)">
+                </data-table>
+              </div>
+            </div>
+        </div>
+        <div class="align-error-message"  *ngIf="isException">
+          <error-found></error-found>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<top-stats-drawer></top-stats-drawer>
+
+<app-drawer (drawerClosed)="closeDrawer()">
+  <ng-container *ngIf="activeDrawer === 'submit prompt'">
+      <new-prompt-submission 
+        [isPromptAutoApproveVisible]="isPromptAutoApproveVisible" 
+        [selectedServiceType]="selectedItem.value" 
+        (reloadData)="reloadData()">
+      </new-prompt-submission>
+  </ng-container>
+</app-drawer>

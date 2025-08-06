@@ -1,0 +1,74 @@
+.mr-10 {
+    margin-right: 10px !important;
+}
+input, textarea {
+    font-size: 13px;
+    resize: none;
+    /* padding: 0.63rem; */
+    padding: 0.5rem 0.63rem;
+    border-radius: 2px;
+    border-color: #D4DDE9;
+    border-style: solid;
+    border-width: 1px;
+}
+input:focus, 
+textarea:focus, 
+input:focus-visible, 
+textarea:focus-visible,
+input:hover,
+textarea:hover {
+    outline: none;
+    border-color: #A6B1C0;
+}
+.ng-pristine.ng-invalid.ng-touched {
+    border-color: #DA1E28;
+}
+
+.usage-count {
+    background-color:#533BEE;
+    height: max-content;
+    border-radius: 2px;
+}
+.usage-count .usage-count-name  {
+    position: relative;
+    background-color: #FFF;
+    padding: 4px 21px 3px 7px;
+    clip-path: polygon(0 0%, 87% 0%, 100% 50%, 87% 100%, 0% 100%);
+    border: 1px solid #533BEE;
+    border-radius: 2px;
+    line-height: 16px;
+    font-size: 12px;
+}
+
+.usage-count .usage-count-number {
+    padding: 3px 15px 2px 5px;
+    color: #FFF;
+    font-family: 'PublicSans-Bold', Arial, Helvetica, sans-serif;
+}
+input.ng-dirty.ng-touched.ng-invalid {
+    border-color: #DA1E28;
+}
+.error {
+    color: #DA1E28;
+}
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  -webkit-appearance: textfield;
+}
+
+input::-webkit-file-upload-button {
+    cursor: pointer;
+}
+
+.text-unset {
+    text-overflow: unset !important;
+}

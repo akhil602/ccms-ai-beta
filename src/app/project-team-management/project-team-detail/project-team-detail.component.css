@@ -1,0 +1,86 @@
+@import '../../shared/components/filter-dropdown/filter-dropdown.component.css';
+
+.prog-manag-data-table-wrapper {
+  padding: 1.25rem 1.9rem 0;
+  background: #fff;
+  height: calc(100vh - 205px);
+}
+
+:host::ng-deep .data-table .tab-pane {
+  max-height: calc(100vh - 245px);
+}
+
+:host::ng-deep .data-table .mat-mdc-table {
+  max-height: calc(100vh - 280px);
+}
+
+.header-desc .secondary-label {
+  font-size: 13px;
+  margin: 0.44rem 0 1.9rem;
+}
+
+.info-coding-conventions {
+  color: #354355;
+  background: #EDF1FF;
+  font-size: 13px;
+  padding: 0.625rem;
+  margin-bottom: 1.25rem;
+  border-radius: 2px;
+}
+
+.info-coding-conventions .info-icon{
+  margin-right: 0.3125rem;
+}
+
+.sidenav-wrapper textarea {
+  height: calc(100vh - 232px);
+}
+
+textarea::placeholder {
+  font-size: 13px;
+}
+
+.filter-options {
+  position: absolute;
+  background: #FFF;
+  font-size: 13px;
+  color: #666;
+  border: 1px solid #D4DDE9;
+  z-index: 6;
+  right: 0;
+  top: 36px;
+}
+
+.filter-options p {
+  cursor: pointer;
+  margin: 0;
+  padding: 10px 20px 10px 10px;
+  border-bottom: 1px solid #D4DDE9;
+}
+
+.filter-options p:hover {
+  background-color: #F4F7FC;
+  color: #533BEE;
+}
+
+::ng-deep .page-header-actions .custom-dropdown .dropdown .btn::after {
+  background-image: url(/assets/icons/arrow-down-blue.svg);
+}
+
+::ng-deep .page-header .dropdown-wrapper.jira-dropdown-wrapper .dropdown .dropdown-menu {
+  max-height: 220px;
+  min-width: 220px !important;
+  right: 0 !important;
+  left: unset !important;
+}
+::ng-deep .dropdown-wrapper.jira-dropdown-wrapper .dropdown-menu li span {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 78px);
+}
+::ng-deep .remove-btn {
+  color: #DA1E28;
+  background-color: transparent;
+}

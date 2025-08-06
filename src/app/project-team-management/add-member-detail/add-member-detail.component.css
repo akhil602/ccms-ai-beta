@@ -1,0 +1,80 @@
+::ng-deep .mat-drawer-container .mat-drawer {
+    width: 62.5% !important;
+}
+
+:host::ng-deep .no-data-section {
+    height: calc(100vh - 350px);
+}
+.side-nav-body {
+    height: calc(100vh - 180px);
+}
+.add-value, .file-upload-container {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1px solid #533BEE;
+}
+
+.add-value:hover, .file-upload-container:hover {
+    background: #eeecff;
+}
+
+.file-upload-container input {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.side-nav-footer {
+    position: fixed;
+    bottom: 30px;
+}
+.header-desc p {
+    margin-top: 5px;
+    color: #656F78;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+}
+.data-table {
+    margin-top: 20px;
+}
+.error-state {
+    position: absolute;
+}
+.disable-btn {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border: 1px solid #A69CED;
+}
+.header-info{
+    margin-bottom: 30px;
+}
+.error-border {
+    border-color: #DA1E28 !important;
+}
+.team-members-input { 
+    border: 1px solid #D4DDE9;
+}
+.team-members span {  
+    margin: 5px 5px 0 5px;
+    background: #e3e3e3;
+    border-radius: 3px;
+    padding: 0 8px;
+    line-height: 160%;
+}
+.team-members input {
+    border: 0;
+}
+.add-emails-input {
+    max-width: 406px;
+}

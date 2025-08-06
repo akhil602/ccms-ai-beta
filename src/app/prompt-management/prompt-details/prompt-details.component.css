@@ -1,0 +1,142 @@
+p {
+  font-size: 13px;
+}
+
+.table-wrapper {
+  height: calc(100vh - 301px);
+  overflow: auto;
+}
+
+.content-wrapper .card-header {
+  margin-bottom: 20px;
+}
+
+.side-nav-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: inline-block;
+  height: auto;
+}
+
+.header-info span {
+  font-size: 13px;
+}
+
+.tags-list {
+  font-size: 0.75rem;
+  border-radius: 2px;
+  background: #EDF1FF;
+  margin: 0.31rem 0.3rem 0 0;
+  padding: 0.13rem 0.4rem;
+  text-transform: capitalize;
+  line-height: 140%;
+  color: #354355;
+}
+
+.attachment-wrapper .side-nav-list-header i {
+  padding: 2px 6px;
+  color: #fff;
+  border-radius: 2px;
+  font-style: normal;
+  background: #002675;
+  margin-left: 10px;
+  height: 21px;
+  width: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attachment-wrapper .attachment-list {
+  margin-top: 0.8rem;
+}
+
+.attachment-wrapper .attachment-list a {
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.attachment-wrapper .attachment-list a:hover {
+  text-decoration: underline;
+}
+
+.attachment-wrapper .attachment-list a:hover .default-label {
+  color: #533BEE;
+}
+
+.attachment-wrapper .attachment-list img {
+  margin: 0 0.6rem;
+}
+
+.total-usage-count {
+  background-color: #533BEE;
+  height: max-content;
+  border-radius: 4px;
+}
+
+.total-usage-count span:nth-child(1) {
+  position: relative;
+  background-color: #FFF;
+  padding: 5px 5px 5px 7px;
+  clip-path: polygon(0 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  width: 125px;
+  border: 1px solid #533BEE;
+  border-radius: 4px;
+}
+
+.total-usage-count span:nth-child(2) {
+  margin: 0 10px;
+  color: #FFF;
+}
+
+.reject-wrapper {
+  margin-top: 1.25rem;
+}
+
+.reject-wrapper textarea {
+  min-height: 128px;
+}
+
+::ng-deep .mat-mdc-tab-body-wrapper .data-table {
+  position: initial;
+}
+
+:host::ng-deep  .custom-tabs .custom-tabs .mat-mdc-tab-body-wrapper {
+  height: auto;
+  background-color: #ffffff;
+}
+
+:host::ng-deep  .custom-tabs .mat-mdc-tab-header {
+  padding: 20px 0 0 0;
+  background-color: #fff;
+  border-bottom: 1px solid #D4DDE9;
+}
+
+:host::ng-deep .custom-tabs .mat-mdc-tab-body-content {
+  color: #354355;
+  padding: 1.9rem 1.9rem 0 0.25rem;
+}
+
+:host::ng-deep .custom-tabs.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs > .mat-mdc-tab-header .mat-mdc-tab {
+  margin-right: 15px;
+  font-size: 13px;
+}
+
+:host::ng-deep .custom-tabs .side-nav-list {
+  margin-bottom: 1.875rem;
+  margin-top: 0;
+}
+
+:host::ng-deep .custom-tabs .side-nav-list .side-nav-list-desc {
+  font-size: 13px;
+  line-height: 140%;
+}
+
+:host::ng-deep .custom-tabs .side-nav-list .side-nav-list-desc .attch-info {
+  line-height: 140%;
+}
+
+:host::ng-deep .custom-tabs .side-nav-list .side-nav-list-header {
+  line-height: 140%;
+  font-size: 13px;
+}

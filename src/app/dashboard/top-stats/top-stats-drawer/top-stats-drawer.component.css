@@ -1,0 +1,8 @@
+@import '../../../prompt-management/prompt-details/prompt-details.component.css';
+
+:host::ng-deep .mat-mdc-tab-header-pagination-controls-enabled .mat-mdc-tab-header-pagination {
+    display: none;
+}
+:host::ng-deep .custom-tabs .mat-mdc-tab-body-wrapper {
+    height: calc(100vh - 165px);
+}

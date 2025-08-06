@@ -1,0 +1,108 @@
+p {
+    font-size: 13px;
+}
+.table-wrapper {
+    height: calc(100vh - 301px);
+    overflow: auto;
+}
+.content-wrapper .card-header {
+    margin-bottom: 20px;
+}
+.side-nav-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: block;
+    height: calc(100vh - 170px);
+}
+
+.header-info span {
+    font-size: 13px;
+}
+.tags-list {
+    font-size: 0.75rem;
+    border-radius: 2px;
+    background: #EDF1FF;
+    margin: 0.31rem 0.3rem 0 0;
+    padding: 0.094rem .283rem;
+    text-transform: capitalize;
+    align-items: center;
+}
+
+.attachment-wrapper .side-nav-list-header i {
+    width: 25px;
+    color: #fff;
+    border-radius: 2px;
+    font-size: 12px;
+    font-style: normal;
+    background: #002675;
+    margin-left: 0.3rem;
+    height: 21px;
+    width: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.attachment-wrapper .attachment-list {
+    margin-top: 0.8rem;
+ }
+.attachment-wrapper .attachment-list a {
+    text-decoration: none;
+ }
+ .attachment-wrapper .attachment-list a:hover {
+    text-decoration: underline;
+ }
+ .attachment-wrapper .attachment-list a:hover .default-label {
+    color: #533BEE;
+ }
+.attachment-wrapper .attachment-list img {
+    margin: 0 0.6rem;
+}
+.reject-wrapper {
+    margin-top: 1.25rem;
+}
+.reject-wrapper textarea {
+    min-height: 128px;
+}
+
+::ng-deep .mat-mdc-tab-body-wrapper .data-table {
+    position: initial;
+  }
+
+  .score-info {
+    display: flex;
+    align-items: center;
+  }
+.suggestion-list {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    width: 100%;
+    z-index: 9;
+    display: block;
+    overflow: auto;
+    list-style: none;
+    border-radius: 2px;
+    max-height: 200px;
+    background-color: #fff;
+    border: 1px solid #D4DDE9;
+    box-shadow: 0px 0px 10px 0px rgba(108, 108, 108, 0.25);
+}
+
+.suggestion-list li {
+    padding: 6px 9px;
+    cursor: pointer;
+    border-bottom: 1px solid #D4DDE9;
+}
+.suggestion-list li:hover {
+    background-color: #FAFBFF;
+}
+.search-tags img {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+}
+
+.modify-accept .side-nav-list-header {
+    color: #666666;
+    text-transform: unset;
+}

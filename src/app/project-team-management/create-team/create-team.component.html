@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-end main-wrapper" style="height: 100%;">
+    <div class="content-wrapper">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12 d-inline-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <h1>CREATE NEW TEAM</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <app-stepper [labels]="stepperLabels" [activeStep]="currentStep"></app-stepper>
+        <div class="create-team-content">
+            <!-- Step 1 form fields -->
+            <div class="flex-grow-1" *ngIf="currentStep === 1">
+                <div class="create-team-step1">
+                    <h3 class="create-team-step-title">Step 1 - Enter Project Team Name</h3>
+                    <p class="create-team-step-info">Enter the name of the project team you want to create.</p>
+                    <form [formGroup]="createTeamForm">
+                        <input type="text" formControlName="title" placeholder="Enter Project Team Name" class="mt-10"
+                            [ngClass]="{'error-border':(errorStates.invalidProjectName)}">
+                        </form>
+                        </div>
+                <span class="error-state" *ngIf="(errorStates.invalidProjectName)"> <img src="/assets/icons/alert-red.svg"
+                        alt="Invalid Project Team Name" width="14" height="14">Project team name already exists.
+                        Please choose a different name.</span>
+                </div>
+
+            <!-- Step 2 form fields -->
+            <div class="create-team-step1 create-team-step2" *ngIf="currentStep === 2">
+                <h3 class="create-team-step-title">Step 2 - Add Team Members</h3>
+                <p class="create-team-step-info">Add team members who will get access to use the plugin by entering either name or email id.
+                    You can also import these as a list.</p>
+                <div class="d-inline-flex align-items-center mt-10">
+                    <form [formGroup]="createTeamForm">
+                        <input type="email" #input formControlName="member"
+                            placeholder="Enter email addresses to add team member"
+                            (keydown)="handleKeypress($event, input.value)"
+                            [ngClass]="{'error-border':(errorStates.invalidEmail)}">
+                        </form>
+                        <span class="col-grey" style="padding: 10px;">OR</span>
+                        <div class="file-upload-container import-csv position-relative">
+                          <label for="file-1">
+                            <span >Import CSV</span>
+                          </label>
+                          <input type="file" id="file-1" #fileInput (change)="uploadAttachment($event)" [disabled]="uploadedFileNames.length > 0"/>
+                        </div>
+                    </div>
+                    <!-- form error msg -->
+                    <span class="error-state" *ngIf="(errorStates.invalidEmail)"> <img src="/assets/icons/alert-red.svg"
+                            alt="Invalid Email" width="14" height="14">Please enter a valid email address</span>
+                    <!-- csv file error msg -->
+                    <span class="error-state" *ngIf="csvFileUploadError"> <img src="/assets/icons/alert-red.svg"
+                      alt="Error" width="14" height="14">{{ csvFileUploadError }}</span>
+                <div class="step2-chips d-flex col-dark-grey">
+                    <ng-container *ngFor="let item of createTeamForm.get('membersArray')?.value; index as i">
+                        <span class="chip d-flex justify-content-end align-items-center" *ngIf="item.source === emailSource.Manual">
+                            <span class="chip-name">{{item.emailId}}</span>
+                            <button (click)="handleChipDeletion(i)"><img src="/assets/icons/cross.svg" alt="Remove" height="10"
+                                    width="10"></button>
+                        </span>
+                    </ng-container>
+                    <ng-container *ngFor="let file of uploadedFileNames">
+                      <span class="chip d-flex justify-content-end align-items-center" style="background-color: #f2f2f3;">
+                        <img src="/assets/icons/attach.svg" alt="attachment" width="12" height="12">
+                        <span class="chip-name">{{file}}</span>
+                        <button (click)="deleteFile(file)">
+                          <img src="/assets/icons/cross.svg" alt="Remove" height="10" width="10">
+                        </button>
+                      </span>
+                  </ng-container>
+                </div>
+            </div>
+
+            <!-- Step 3 form fields -->
+            <div class="create-team-step1" *ngIf="currentStep === 3">
+                <div class="create-team-step3">
+                    <h3 class="create-team-step-title">Step 3 - Manage Role and Give Access</h3>
+                    <p class="create-team-step-info">
+                      Define the access level for teach member by selecting the roles. You can
+                      also review if they have access to other project teams. Once done, send the
+                      email to give access to team members.
+                    </p>
+                    <span class="error-state" *ngIf="emailInvalid"> <img src="/assets/icons/alert-red.svg"
+                        alt="Invalid Email" width="14" height="14">Please enter a valid email address</span>
+                    <div class="data-table">
+                      <data-table
+                        [columnHeaders]="columnHeaders"
+                        [tableData]="dataSource"
+                        [loading]="false"
+                        [totalCount]="totalRecords"
+                        [pageSize]="pageSize"
+                        [dropdownValues]="dropdownItems"
+                        [isActionButtonClicked]="isActionButtonClicked"
+                        (rowDeletion)="handleRowDeletion($event)"
+                        (dropdownSelection)="handleDropdownChange($event)"
+                        (matTableChange)="onProjectTeamGridChange($event)"/>
+                    </div>
+                  </div>
+            </div>
+            <!-- Step 1 action button -->
+            <div class="create-team-actions" *ngIf="currentStep === 1">
+                <button (click)="handleCancel()">Cancel</button>
+                <button (click)="handleNext()" [disabled]="!createTeamForm.get('title')?.valid">Next</button>
+            </div>
+            <!-- Step 2 action buttons -->
+            <div class="create-team-actions" *ngIf="currentStep === 2">
+                <button (click)="handleBack()">Back</button>
+                <button (click)="handleNext()" [disabled]="!createTeamForm.get('membersArray')?.valid">Next</button>
+            </div>
+            <!-- Step 3 action buttons -->
+            <div class="create-team-actions" *ngIf="currentStep === 3">
+                <button (click)="handleBack()" >Back</button>
+                <button (click)="createTeam()">Create Team</button>
+            </div>
+            </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<div *ngIf="!isDataSetEmpty(); else noRecordFound">
+ <canvas #chart baseChart
+          [datasets]="bubbleChartDatasets"
+          [options]="bubbleChartOptions"
+          [legend]="false"
+          [type]="'bubble'">
+  </canvas>
+</div>
+
+<ng-template #noRecordFound>
+  <no-record-found class="no-record-found" title="No Keywords Searched, Yet" nameProjectTeam=""></no-record-found>
+</ng-template>

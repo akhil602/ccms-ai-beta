@@ -1,0 +1,9 @@
+<ng-container *ngIf="dataSets?.length; else noRecordFound">
+    <app-legends [legends]="legends"></app-legends>
+    <canvas baseChart [data]="barChartData" [options]="barChartOptions" [plugins]="barChartPlugins" [legend]="false"
+        [type]="'bar'"></canvas>
+
+</ng-container>
+<ng-template #noRecordFound>
+    <no-record-found class="no-record-found" title="No Prompt Data to Display"></no-record-found>
+</ng-template>

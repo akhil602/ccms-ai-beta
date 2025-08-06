@@ -1,0 +1,40 @@
+<div class="container-fluid" *ngIf="isProjectTeamInfoNull() else details">
+  <div class="d-flex justify-content-end main-wrapper">
+    <div class="content-wrapper">
+      <div class="page-header">
+        <div class="row">
+          <div class="col-sm-12 d-inline-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center">
+                <h1>PROJECT TEAM MANAGEMENT</h1>
+              </div>
+              <div class="d-flex page-header-right">
+                 <button class="btn btn-primary" (click)="handleCreateNewTeam()">Create New Team</button>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="row">
+          <div class="col-sm-12 project-data-table-wrapper">
+           <div class="data-table">
+             <data-table
+               [columnHeaders]="columnHeaders"
+               [loading]="loading"
+               [tableData]="projectTeamsData"
+               [totalCount]="totalCount"
+               [activeSort]="filterParameter.sortField"
+               [pageSize]="pageSize"
+               (matTableChange)="onAllProjectGridChange($event)"
+               (onActionClicked)="onActionClicked($event)"
+             ></data-table>
+            </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #details>
+  <project-team-detail [projectInfo]="projectInfo" (onNavigationClick)="onNavigating()"></project-team-detail>
+</ng-template>

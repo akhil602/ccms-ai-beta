@@ -1,0 +1,78 @@
+.sidebar {
+    position: fixed;
+    top: 31px;
+    width: 81px;
+    z-index: 9;
+    height: 100%;
+    font-size: 13px;
+    background: #FFF;
+    border: 1px solid #D4DFF4;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 31px;
+}
+
+.sidebar ul li {
+    position: relative;
+    height: 50px;
+    padding: 10px;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar ul li.active {
+    border-left: 2px solid #3B2BB4;
+    background-color: #F2F5FF;
+}
+
+.sidebar ul li.active:hover .hover-menu {
+    padding-left: 28px;
+}
+
+.sidebar ul li img {
+    height: 20px;
+    width: 20px;
+}
+
+.hover-menu-text {
+    padding-left: 10px;
+    color: #533BEE;
+    font-family: 'Barlow-SemiBold';
+}
+
+.hover-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    cursor: pointer;
+    width: fit-content;
+    white-space: nowrap;
+    background: #ffffff;
+    padding: 14px 10px 14px 29px;
+    border-left: 2px solid #533BEE;
+    font-family: 'Barlow-SemiBold';
+    border-radius: 0px 4px 4px 0px;
+    border: 1px solid #D4DDE9;
+    box-shadow: 0px 0px 4px 0px #CED7E5;
+}
+
+.sidebar ul li:hover .hover-menu {
+    display: inline-flex;
+    z-index: 10;
+}
+
+.sidebar ul li:not(.active) .not-active-img,
+.sidebar ul li.active .active-img {
+    display: block;
+}
+
+.sidebar ul li.active .not-active-img,
+.sidebar ul li .active-img {
+    display: none;
+}

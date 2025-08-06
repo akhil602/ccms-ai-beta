@@ -1,0 +1,60 @@
+.prompt-details-wrapper {
+  padding: 30px;
+}
+
+.prompt-details-header h1 {
+  font-family: 'Barlow-SemiBold';
+  line-height: 140%;
+}
+
+.prompt-details-header {
+  margin-bottom: 1.875rem;
+}
+
+.side-nav-list {
+  margin-bottom: 1.875rem;
+  margin-top: 0;
+  color: #354355;
+}
+
+.side-nav-list .side-nav-list-header {
+  color: #002675;
+  line-height: 140%;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  font-family: 'PublicSans-SemiBold';
+  font-size: 13px;
+}
+
+.tags-list {
+  font-size: 0.75rem;
+  border-radius: 2px;
+  background: #EDF1FF;
+  margin: 0.31rem 0.3rem 0 0;
+  padding: 0.13rem 0.4rem;
+  text-transform: capitalize;
+  line-height: 140%;
+  color: #354355;
+}
+
+.flag-button {
+  background-color: #DA1E28;
+  padding: 10px;
+  outline: none;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+.prompt-details-overview-item {
+  font-size: 12px;
+  color: #666;
+
+  >div {
+    font-size: 12px;
+  }
+
+  span {
+    color: #354355;
+  }
+}

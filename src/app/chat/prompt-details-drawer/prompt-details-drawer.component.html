@@ -1,0 +1,36 @@
+<div class="prompt-details-wrapper" *ngIf="details">
+    <div class="prompt-details">
+        <div class="prompt-details-header">
+            <h1 class="fs-5">{{details.name}}</h1>
+            <p class="fs-8 mt-1">Submitted by <span class="font-semibold name-submit">{{details.createdBy}}</span> on
+                <span>{{details.createdOn | date: 'dd/MM/yyyy'}}</span>
+            </p>
+        </div>
+        <div class="prompt-details-description side-nav-list">
+            <div class="side-nav-list-header">PROMPT</div>
+            <p class="fs-8">
+                {{details.description}}
+            </p>
+        </div>
+        <div class="prompt-overview side-nav-list d-flex justify-content-between">
+            <div class="fs-8">
+                <div class="side-nav-list-header">CATEGORY</div>
+                <span class="tags-list" *ngIf="details.category.name">{{details.category.name}}</span>
+            </div>
+        </div>
+        <div class="prompt-overview side-nav-list d-flex justify-content-between">
+            <div class="fs-8">
+                <div class="side-nav-list-header">USAGE</div>
+                <span>{{getCount(details.usageCount)}} times</span>
+            </div>
+            <div class="fs-8">
+                <div class="side-nav-list-header">UPVOTES</div>
+                <span>{{getCount(details.upvoteCount)}}</span>
+            </div>
+            <div class="fs-8">
+                <div class="side-nav-list-header">DOWNVOTES</div>
+                <span>{{getCount(details.downvoteCount)}}</span>
+            </div>
+        </div>
+    </div>
+</div>

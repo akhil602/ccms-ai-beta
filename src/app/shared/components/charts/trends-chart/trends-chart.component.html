@@ -1,0 +1,14 @@
+<div *ngIf="!isDataConfigurationEmpty(); else noRecordFound">
+  <app-legends [legends]="legends"></app-legends>
+  <canvas baseChart
+    chartType="bar"
+    [datasets]="chartConfig.dataSets"
+    [labels]="chartConfig.labels"
+    [options]="chartConfig.option"
+    [legend]="isLegendVisible">
+  </canvas>
+</div>
+
+<ng-template #noRecordFound>
+  <no-record-found class="no-record-found" title="No Bugs Created, Yet" nameProjectTeam=""></no-record-found>
+</ng-template>

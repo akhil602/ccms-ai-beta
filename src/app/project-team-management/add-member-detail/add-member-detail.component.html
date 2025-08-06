@@ -1,0 +1,85 @@
+<app-drawer (drawerClosed)="resetData()">
+    <div class="sidenav-wrapper">
+
+        <div class="side-nav-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="mr-10 sidenav-header">Add Team Member</h3>
+                    </div>
+                </div>
+                <div class="col-sm-12 header-info">
+                    <span class="col-grey">Add team members who will get access to use the plugin by entering their email id. You can also
+                        import these as a list.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-nav-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="d-flex align-items-start justify-content-between">
+                        <form [formGroup]="createTeamForm" class="col-sm-9 d-inline-flex gap-2">
+                            <div class="d-flex align-items-start w-100 team-members">
+                                <div class="d-block w-100 team-members-input" [ngClass]="{'error-border':(!isValidDomain)}">
+                                    <div class="d-inline">
+                                        <span *ngFor="let email of emailArray; let i = index;" class="d-inline-flex align-items-center">
+                                            {{email}} 
+                                            <img (click)="removeEmail(i)" class="cursor-pointer ms-1" 
+                                            height="12" src="../../../assets/icons/cross.svg" alt="email">
+                                        </span>
+                                    </div>
+                                    <div class="d-inline-block w-100 add-emails-input">
+                                        <input type="email" #input formControlName="member" class="w-100"
+                                            [placeholder]="emailArray.length>0 ? '':'Enter email address separated by comma to add team members'"
+                                            (keyup)="handleEnterKeypress($event, input.value); $event.preventDefault()">
+                                    </div>
+                                </div>
+                                <div (click)="handleEnterKeypress($event, input.value)"
+                                       id="add-team-members" class="add-value disable-btn" matTooltip="Add Team Members" matTooltipPosition="above">
+                                        <img src="/assets/icons/add-blue.svg" height="16" width="16" alt="add-value">
+                                </div>
+                            </div>
+                        </form>
+                        <div class="file-upload-container position-relative" matTooltip="Import CSV" matTooltipPosition="above">
+                           <input type="file" id="file-1" #fileInput (change)="uploadAttachment($event)"
+                                [disabled]="uploadedFileNames.length > 0" />
+                                <img src="/assets/icons/import.svg" alt="import-csv">
+                        </div>
+                    </div>
+                     <!-- form error msg -->
+                     <span class="m-0 error-state" *ngIf="(errorStates.invalidEmail)"> <img src="/assets/icons/alert-red.svg"
+                        alt="Invalid Email" width="14" height="14">Please enter a valid email address</span>
+                        <!--Commenting below code Will be required in future  -->
+                        <!-- <span class="m-0 error-state" *ngIf="!isValidDomain"> <img src="/assets/icons/alert-red.svg"
+                        alt="Invalid Email" width="14" height="14">Please enter a valid Domain</span> -->
+                    <!--Duplicate Email check-->
+                    <span class="m-0 error-state" *ngIf="(errorStates.duplicateEmail)"> 
+                        <img src="/assets/icons/alert-red.svg"
+                        alt="Invalid Email" width="14" height="14">Member already exists</span>
+                    <!-- csv file error msg -->
+                    <span class="m-0 error-state" *ngIf="csvFileUploadError"> <img src="/assets/icons/alert-red.svg"
+                    alt="Error" width="14" height="14">{{ csvFileUploadError }}</span>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="data-table">
+                        <data-table [columnHeaders]="columnHeaders" [tableData]="dataSource" [loading]="false"
+                            [totalCount]="totalRecords" [pageSize]="pageSize" [dropdownValues]="dropdownItems"
+                            [isActionButtonClicked]="isActionButtonClicked" (rowDeletion)="handleRowDeletion($event)"
+                            [isActionButtonClicked]="isActionButtonClicked" [emptyStateTitle]="emptyStateTitle"
+                            [emtptyStateDescription]="emtptyStateDescription"
+                            (dropdownSelection)="handleDropdownChange($event)"
+                            (matTableChange)="onProjectTeamGridChange($event)" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-nav-footer">
+            <div class="footer-nav-btn">
+                <button class="mr-10 btn btn-primary" type="button" (click)="submit()" [disabled]="!createTeamForm.valid">Submit</button>
+            </div>
+        </div>
+    </div>
+</app-drawer>

@@ -1,0 +1,54 @@
+.epulse-table {
+  height: 255px;
+  overflow: hidden;
+}
+
+.epulse-table table a{
+   color: #354355;
+   text-decoration: none;
+}
+
+.epulse-table table a:hover {
+  cursor: pointer;
+  color: #533BEE !important;
+  text-decoration: underline !important;
+}
+
+.table {
+  font-family: 'PublicSans-Regular';
+  table-layout: fixed;  
+}
+
+.table th{
+  font-size: 13px;
+  font-family: 'PublicSans-SemiBold';
+  font-weight: inherit;
+}
+.table td{
+  font-size: 13px;
+  color: #354355;  
+}
+
+.noRecordFound {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table-striped>tbody>tr:nth-child(odd)>td,
+.table-striped>tbody>tr:nth-child(odd)>th {
+ background-color: #FAFBFF;
+ border-bottom: 1px solid #D4DDE9;
+ --bs-table-bg-type: none;
+}
+
+.more-detail {
+  color: #354355;
+  font-family: 'PublicSans-Regular';
+  font-size: 12px;
+  cursor: pointer;  
+}
+
+.more-detail:hover {
+  text-decoration: underline;
+  color: #533BEE;
+}

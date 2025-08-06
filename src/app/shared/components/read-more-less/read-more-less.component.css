@@ -1,0 +1,30 @@
+div.collapsed {
+    float: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: calc(100% - 40px);
+}
+.read-more-btn {
+    cursor: pointer;
+    color: #533BEE;
+    /* text-decoration: none; */
+}
+.read-more-btn:hover {
+    text-decoration: underline;
+}
+.expanded + .read-more-btn {
+    color: #666666;
+}
+::ng-deep .multiple-line-readmore-less div.collapsed {
+    width: 100%;
+    white-space: unset;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+::ng-deep .multiple-line-readmore-less.three-line-ellipsis div.collapsed {
+    -webkit-line-clamp: 3;
+}
+::ng-deep .multiple-line-readmore-less.eight-line-ellipsis div.collapsed {
+    -webkit-line-clamp: 8;
+}
